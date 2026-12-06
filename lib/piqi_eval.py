@@ -22,6 +22,7 @@ Extend by:
 
 from __future__ import annotations
 from dataclasses import dataclass
+from datetime import date
 from typing import Any, Dict, List, Optional, Callable, Set
 import re
 import json
@@ -220,7 +221,15 @@ class SAM:
     def Attr_IsDate(value: Any, **kwargs) -> str:
         if value is None or value == "":
             return "SKIP"
-        return "PASS" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value)) else "FAIL"
+        if not isinstance(value, str):
+            return "FAIL"
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return "FAIL"
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            return "FAIL"
+        return "PASS"
 
     @staticmethod
     def Concept_HasCode(value: Any, **kwargs) -> str:
