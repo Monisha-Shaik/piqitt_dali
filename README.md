@@ -1,3 +1,20 @@
+# PIQITT DALI
+
+Extending PIQITT Connect with configurable PIQI data quality checks
+and evaluation profiles, starting with drug allergy label investigations.
+
+## Project origin
+
+This project builds on Nat Osit’s
+[PIQITT Connect](https://github.com/natosit-dev/piqitt_connect).
+The original code, history and license are preserved.
+
+The imported baseline includes tested JSON configuration loading,
+HL7-to-FHIR conversion, PIQI scoring and local IRIS bundle storage
+and retrieval. DALI-specific checks are under development.
+
+## Original project documentation
+
 # PIQITT Connect
 
 PIQITT Connect is the combined working application for the PIQI Transformation Tool and its InterSystems IRIS integration lab.
