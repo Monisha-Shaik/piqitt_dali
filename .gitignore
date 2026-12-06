@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.env.*
+.venv/
+venv/
+env/
+
+# Conda/local Python
+.python-version
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# PIQITT generated output
+out/
+control_id_counter.txt
+
+# Local IRIS exchange directories
+exchange/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage/build
+.coverage
+htmlcov/
+build/
+dist/
