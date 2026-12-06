@@ -1,7 +1,7 @@
 # piqi_eval.py
 """
 PIQI Evaluator (MVP)
-- Loads a YAML SAM library and one or more Evaluation Profiles
+- Loads a JSON SAM library and one or more Evaluation Profiles
 - Applies SAMs to FHIR Bundles (Patient-centric) and computes scores
 - Returns message-level results + drill-downs you can aggregate per patient or facility
 
@@ -17,14 +17,14 @@ Entity & mapping:
 
 Extend by:
 - Adding SAM functions below
-- Adding more profile steps in YAML
+- Adding more profile steps in JSON
 """
 
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Callable, Set
 import re
-import yaml
+import json
 from pathlib import Path
 import os
 
@@ -167,12 +167,12 @@ def _value_preview(value: Any, max_len: int = 120) -> Optional[str]:
         return None
 
 
-def load_plausibility_yaml(path: str | None = None) -> dict:
+def load_plausibility_json(path: str | None = None) -> dict:
     def_ref = _default_ref_dir()
-    p = Path(path) if path else (def_ref / "plausibility.yaml")
+    p = Path(path) if path else (def_ref / "plausibility.json")
     if not p.exists():
         return {"by_loinc": {}, "by_class": {}}
-    data = yaml.safe_load(p.read_text()) or {}
+    data = json.loads(p.read_text(encoding="utf-8")) or {}
     return {"by_loinc": data.get("by_loinc", {}), "by_class": data.get("by_class", {})}
 
 
@@ -358,7 +358,7 @@ class PIQIEvaluator:
         }
 
     def _load_sam_library(self, path: str) -> Dict[str, SamSpec]:
-        data = yaml.safe_load(Path(path).read_text())
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
         out: Dict[str, SamSpec] = {}
         for item in data.get("sams", []):
             out[item["mnemonic"]] = SamSpec(
@@ -374,7 +374,7 @@ class PIQIEvaluator:
     def _load_profiles(self, paths: List[str]) -> Dict[str, List[StepSpec]]:
         profs: Dict[str, List[StepSpec]] = {}
         for p in paths:
-            y = yaml.safe_load(Path(p).read_text())
+            y = json.loads(Path(p).read_text(encoding="utf-8"))
             name = y["profile"]["name"]
             steps: List[StepSpec] = []
             for s in y["profile"]["steps"]:

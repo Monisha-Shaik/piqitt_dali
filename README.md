@@ -54,15 +54,15 @@ lib/
   PIQITT.REST.BundleService.cls IRIS REST persistence service
 
 profiles/
-  profile_clinical_minimal.yaml
-  profile_claims_minimal.yaml
+  profile_clinical_minimal.json
+  profile_claims_minimal.json
 
 ref/
   loinc.csv
   cpt.csv
-  plausibility.yaml
+  plausibility.json
 
-piqi_sam_library.yaml          Canonical SAM library
+piqi_sam_library.json          Canonical SAM library
 
 scripts/
   hl7_out_to_piqi.py
@@ -81,7 +81,7 @@ docs/
   INTEGRATION_TEST.md
 ```
 
-The old duplicate `config/` tree and legacy single-page `app.py` entrypoint were removed during integration cleanup. The canonical configuration now lives only in `piqi_sam_library.yaml`, `profiles/`, and `ref/`.
+The old duplicate `config/` tree and legacy single-page `app.py` entrypoint were removed during integration cleanup. The canonical configuration now lives only in `piqi_sam_library.json`, `profiles/`, and `ref/`.
 
 ## Python setup
 
@@ -122,12 +122,12 @@ The main page supports:
 Canonical configuration paths:
 
 ```text
-piqi_sam_library.yaml
-profiles/profile_clinical_minimal.yaml
-profiles/profile_claims_minimal.yaml
+piqi_sam_library.json
+profiles/profile_clinical_minimal.json
+profiles/profile_claims_minimal.jsonl
 ref/loinc.csv
 ref/cpt.csv
-ref/plausibility.yaml
+ref/plausibility.json
 ```
 
 ## IRIS Connect workflow
@@ -142,9 +142,9 @@ Convert, score, and annotate:
 
 ```powershell
 python -m scripts.hl7_out_to_piqi `
-  --sam piqi_sam_library.yaml `
-  --profile profiles/profile_clinical_minimal.yaml `
-  --plausibility ref/plausibility.yaml
+  --sam piqi_sam_library.json `
+  --profile profiles/profile_clinical_minimal.json `
+  --plausibility ref/plausibility.json
 ```
 
 Outputs:

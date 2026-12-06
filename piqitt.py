@@ -3,7 +3,7 @@ import pandas as pd
 import json, io, zipfile
 from pathlib import Path
 
-from lib.piqi_eval import PIQIEvaluator, load_loinc_codes_from_csv, load_cpt_codes_from_csv, load_plausibility_yaml
+from lib.piqi_eval import PIQIEvaluator, load_loinc_codes_from_csv, load_cpt_codes_from_csv, load_plausibility_json
 from lib.fhir_convert_backend import split_messages, convert_message_to_bundle, detect_message_type
 
 st.set_page_config(page_title="PIQITT", layout="wide")
@@ -17,12 +17,12 @@ with st.sidebar:
 
     st.header("PIQI")
     do_piqi = st.checkbox("Run PIQI evaluation", value=True)
-    sam_lib_path = st.text_input("SAM Library YAML", "piqi_sam_library.yaml")
-    clinical_profile_path = st.text_input("Clinical Profile YAML", "profiles/profile_clinical_minimal.yaml")
-    claims_profile_path = st.text_input("Claims Profile YAML", "profiles/profile_claims_minimal.yaml")
+    sam_lib_path = st.text_input("SAM Library JSON", "piqi_sam_library.json")
+    clinical_profile_path = st.text_input("Clinical Profile JSON", "profiles/profile_clinical_minimal.json")
+    claims_profile_path = st.text_input("Claims Profile JSON", "profiles/profile_claims_minimal.json")
     loinc_csv = st.text_input("LOINC file (CSV/TSV)", value="ref/loinc.csv")
     cpt_csv = st.text_input("CPT file (CSV)", value="ref/cpt.csv")
-    plaus_yaml = st.text_input("Plausibility YAML", value="ref/plausibility.yaml")
+    plaus_json = st.text_input("Plausibility JSON", value="ref/plausibility.json")
 
 piqi_rows = []
 piqi_results_by_file = {}
@@ -101,7 +101,7 @@ if summary:
 if summary and do_piqi:
     loinc_codes = load_loinc_codes_from_csv(loinc_csv) if loinc_csv else set()
     cpt_codes = load_cpt_codes_from_csv(cpt_csv) if cpt_csv else set()
-    plaus_cfg = load_plausibility_yaml(plaus_yaml)
+    plaus_cfg = load_plausibility_json(plaus_json)
 
     evaluator = PIQIEvaluator(
         sam_library_path=sam_lib_path,

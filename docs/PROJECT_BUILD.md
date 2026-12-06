@@ -70,7 +70,6 @@ Python: 3.10
 
 Dependencies:
 - requests>=2.31.0
-- pyyaml>=6.0
 - faker>=19.0.0
 - streamlit>=1.30.0
 

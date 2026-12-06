@@ -16,18 +16,16 @@ if str(REPO_ROOT) not in sys.path:
 from lib import fhir_convert_backend as fhir
 from lib.piqi_eval import PIQIEvaluator
 
-try:
-    import yaml
-except ImportError as e:
-    raise SystemExit("Missing dependency: pyyaml. Install with: pip install pyyaml") from e
-
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def load_yaml_dict(path: Path) -> Dict[str, Any]:
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+def load_json_dict(path: Path) -> Dict[str, Any]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected a JSON object in: {path}")
+    return data
 
 
 def find_patient_reference(bundle: Dict[str, Any]) -> Optional[str]:
@@ -112,21 +110,21 @@ def ndjson_write(objs: List[Dict[str, Any]], out_path: Path) -> None:
 def process_out_folder(
     out_dir: Path,
     *,
-    sam_yaml: Path,
-    profile_yaml: Path,
-    plausibility_yaml: Optional[Path],
+    sam_json: Path,
+    profile_json: Path,
+    plausibility_json: Optional[Path],
     include_annotated_bundle: bool = True,
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
-    profile_doc = load_yaml_dict(profile_yaml)
+    profile_doc = load_json_dict(profile_json)
     profile_name = (profile_doc.get("profile") or {}).get("name")
     if not profile_name:
-        raise ValueError(f"Missing profile.name in: {profile_yaml}")
+        raise ValueError(f"Missing profile.name in: {profile_json}")
 
-    plaus_cfg = load_yaml_dict(plausibility_yaml) if plausibility_yaml else None
+    plaus_cfg = load_json_dict(plausibility_json) if plausibility_json else None
 
     evaluator = PIQIEvaluator(
-        sam_library_path=str(sam_yaml.resolve()),
-        profile_paths=[str(profile_yaml.resolve())],
+        sam_library_path=str(sam_json.resolve()),
+        profile_paths=[str(profile_json.resolve())],
         plausibility_cfg=plaus_cfg,
     )
 
@@ -184,9 +182,9 @@ def process_out_folder(
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Convert HL7 .hl7 files in /out to FHIR bundles and PIQI scores.")
     ap.add_argument("--out-dir", default="out", help="Folder containing .hl7 files (default: out)")
-    ap.add_argument("--sam", required=True, help="SAM library YAML")
-    ap.add_argument("--profile", required=True, help="Profile YAML")
-    ap.add_argument("--plausibility", default=None, help="Optional plausibility YAML")
+    ap.add_argument("--sam", required=True, help="SAM library JSON")
+    ap.add_argument("--profile", required=True, help="Profile JSON")
+    ap.add_argument("--plausibility", default=None, help="Optional plausibility JSON")
     ap.add_argument("--no-annotate", action="store_true", help="Do not append PIQI Observation to bundles")
     ap.add_argument("--bundles-out", default="out/fhir_bundles.ndjson")
     ap.add_argument("--scores-out", default="out/piqi_scores.ndjson")
@@ -204,9 +202,9 @@ def main() -> None:
 
     bundles, scores, annotated = process_out_folder(
         out_dir,
-        sam_yaml=sam,
-        profile_yaml=profile,
-        plausibility_yaml=plaus,
+        sam_json=sam,
+        profile_json=profile,
+        plausibility_json=plaus,
         include_annotated_bundle=not args.no_annotate,
     )
 

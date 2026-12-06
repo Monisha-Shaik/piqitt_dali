@@ -108,9 +108,9 @@ with tab_run:
                 st.success("HL7 generated.")
 
     st.subheader("2) Convert + PIQI annotate")
-    sam_yaml = REPO_ROOT / "piqi_sam_library.yaml"
-    profile_yaml = REPO_ROOT / "profiles" / "profile_clinical_minimal.yaml"
-    plaus_yaml = REPO_ROOT / "ref" / "plausibility.yaml"
+    sam_json = REPO_ROOT / "piqi_sam_library.json"
+    profile_json = REPO_ROOT / "profiles" / "profile_clinical_minimal.json"
+    plaus_json = REPO_ROOT / "ref" / "plausibility.json"
 
     st.caption(
         "This page uses the same SAM library, Clinical-Minimal profile, and plausibility reference as the main PIQITT page."
@@ -124,11 +124,11 @@ with tab_run:
             "--out-dir",
             out_dir,
             "--sam",
-            str(sam_yaml),
+            str(sam_json),
             "--profile",
-            str(profile_yaml),
+            str(profile_json),
             "--plausibility",
-            str(plaus_yaml),
+            str(plaus_json),
         ]
         rc, out = run_cmd(cmd)
         st.code(out)

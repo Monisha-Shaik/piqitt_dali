@@ -22,11 +22,14 @@ Streamlit should show the main PIQITT page plus `2 IRIS Connect Demo` in the pag
 3. Confirm message parsing and FHIR Bundle creation.
 4. Leave PIQI evaluation enabled and confirm per-message and summary scorecards render.
 
-The page uses shared configuration under:
+The page uses shared JSON configuration:
 
-- `piqi_sam_library.yaml`
-- `profiles/`
-- `ref/`
+- `piqi_sam_library.json`
+- `profiles/profile_clinical_minimal.json`
+- `profiles/profile_claims_minimal.json`
+- `ref/plausibility.json`
+
+Terminology reference files remain under `ref/`.
 
 ## IRIS Connect smoke test
 
