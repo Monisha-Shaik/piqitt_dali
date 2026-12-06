@@ -108,7 +108,11 @@ def _value_preview(value: Any, max_len: int = 120) -> Optional[str]:
     if isinstance(value, str):
         return trunc(value)
 
-    if isinstance(value, dict) and "value" in value and ("unit" in value or "code" in value or "system" in value):
+    if (
+        isinstance(value, dict)
+        and "value" in value
+        and ("unit" in value or "code" in value or "system" in value)
+    ):
         v = value.get("value")
         u = value.get("unit") or value.get("code") or ""
         return trunc(f"{v} {u}".strip())
@@ -127,7 +131,10 @@ def _value_preview(value: Any, max_len: int = 120) -> Optional[str]:
         text = value.get("text")
         return trunc(text) if text else None
 
-    if isinstance(value, dict) and ({"low", "high"} & set(value.keys()) or {"lowValue", "highValue"} & set(value.keys())):
+    if isinstance(value, dict) and (
+        {"low", "high"} & set(value.keys())
+        or {"lowValue", "highValue"} & set(value.keys())
+    ):
         low = value.get("low") or value.get("lowValue")
         high = value.get("high") or value.get("highValue")
 
@@ -161,6 +168,7 @@ def _value_preview(value: Any, max_len: int = 120) -> Optional[str]:
 
     try:
         import json
+
         s = json.dumps(value, ensure_ascii=False)
         return trunc(s)
     except Exception:
@@ -220,14 +228,18 @@ class SAM:
             return "FAIL"
         if isinstance(value, dict) and "coding" in value:
             codings = value.get("coding") or []
-            ok = any((c.get("code") or "").strip() for c in codings if isinstance(c, dict))
+            ok = any(
+                (c.get("code") or "").strip() for c in codings if isinstance(c, dict)
+            )
             return "PASS" if ok else "FAIL"
         if isinstance(value, dict):
             return "PASS" if (value.get("code") or "").strip() else "FAIL"
         return "SKIP"
 
     @staticmethod
-    def Concept_IsValidMember(value: Any, value_sets: Dict[str, Set[str]] = None, **kwargs) -> str:
+    def Concept_IsValidMember(
+        value: Any, value_sets: Dict[str, Set[str]] = None, **kwargs
+    ) -> str:
         if value_sets is None:
             value_sets = {}
         system_param = (kwargs.get("system") or "").upper()
@@ -241,7 +253,11 @@ class SAM:
             return code in allowed if code else False
 
         if isinstance(value, dict) and "coding" in value:
-            return "PASS" if any(is_valid(c) for c in (value.get("coding") or [])) else "FAIL"
+            return (
+                "PASS"
+                if any(is_valid(c) for c in (value.get("coding") or []))
+                else "FAIL"
+            )
         if isinstance(value, dict):
             return "PASS" if is_valid(value) else "FAIL"
         return "SKIP"
@@ -349,12 +365,18 @@ class PIQIEvaluator:
             "Attr_IsNumeric": SAM.Attr_IsNumeric,
             "Attr_IsDate": SAM.Attr_IsDate,
             "Concept_HasCode": SAM.Concept_HasCode,
-            "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(value, value_sets=self.value_sets, **p),
+            "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(
+                value, value_sets=self.value_sets, **p
+            ),
             "ObservationValue_IsNumeric": SAM.ObservationValue_IsNumeric,
             "RangeValue_IsComplete": SAM.RangeValue_IsComplete,
             "LabResult_ValueIsPlausible": SAM.LabResult_ValueIsPlausible,
-            "Observation_UnitAllowed": lambda value, **p: SAM.Observation_UnitAllowed(value, **p),
-            "Observation_ValueWithinRange": lambda value, **p: SAM.Observation_ValueWithinRange(value, **p),
+            "Observation_UnitAllowed": lambda value, **p: SAM.Observation_UnitAllowed(
+                value, **p
+            ),
+            "Observation_ValueWithinRange": lambda value, **p: SAM.Observation_ValueWithinRange(
+                value, **p
+            ),
         }
 
     def _load_sam_library(self, path: str) -> Dict[str, SamSpec]:
@@ -423,7 +445,9 @@ class PIQIEvaluator:
                     cond_sam = step.condition.get("sam")
                     cond_params = step.condition.get("params", {})
                     cond_val = self._extract_value(res, step.path)
-                    cond_status = self._run_sam(cond_sam, cond_val, res=res, params=cond_params)
+                    cond_status = self._run_sam(
+                        cond_sam, cond_val, res=res, params=cond_params
+                    )
                     if cond_status != "PASS":
                         continue
 
@@ -435,14 +459,18 @@ class PIQIEvaluator:
                     sam_def = self.sam_defs.get(step.sam)
                     if sam_def and sam_def.prereq is not None:
                         pr = sam_def.prereq
-                        prereq_status = self._run_sam(pr, v, res=res, params=step.params)
+                        prereq_status = self._run_sam(
+                            pr, v, res=res, params=step.params
+                        )
                         if prereq_status == "SKIP":
                             continue
                         if prereq_status == "FAIL":
-                            denominator += 1
-                            weighted_den += step.weight
                             if step.effect == "Scoring":
-                                details.append(self._mk_detail(step, res, v, pr, "FAIL"))
+                                denominator += 1
+                                weighted_den += step.weight
+                                details.append(
+                                    self._mk_detail(step, res, v, pr, "FAIL")
+                                )
                                 if step.critical:
                                     critical_fails += 1
                             continue
@@ -453,12 +481,12 @@ class PIQIEvaluator:
                         details.append(self._mk_detail(step, res, v, step.sam, "SKIP"))
                         continue
 
-                    denominator += 1
-                    weighted_den += step.weight
-                    if status == "PASS":
-                        numerator += 1
-                        weighted_num += step.weight
                     if step.effect == "Scoring":
+                        denominator += 1
+                        weighted_den += step.weight
+                        if status == "PASS":
+                            numerator += 1
+                            weighted_num += step.weight
                         details.append(self._mk_detail(step, res, v, step.sam, status))
                         if step.critical and status == "FAIL":
                             critical_fails += 1
@@ -479,7 +507,9 @@ class PIQIEvaluator:
             "details": details,
         }
 
-    def _mk_detail(self, step: StepSpec, res: Dict[str, Any], value: Any, sam: str, status: str) -> Dict[str, Any]:
+    def _mk_detail(
+        self, step: StepSpec, res: Dict[str, Any], value: Any, sam: str, status: str
+    ) -> Dict[str, Any]:
         sam_def = self.sam_defs.get(sam, SamSpec(sam, "", ""))
         return {
             "stepId": step.id,
@@ -501,13 +531,20 @@ class PIQIEvaluator:
     def _extract_value(self, resource: Dict[str, Any], path: str) -> List[Any]:
         if resource.get("resourceType") == "Observation" and path == "value[x]":
             out = []
-            for k in ["valueQuantity", "valueString", "valueCodeableConcept", "valueDateTime"]:
+            for k in [
+                "valueQuantity",
+                "valueString",
+                "valueCodeableConcept",
+                "valueDateTime",
+            ]:
                 if k in resource:
                     out.append(resource[k])
             return out or [None]
         return _deep_get(resource, path)
 
-    def _run_sam(self, mnemonic: str, value: Any, res: Dict[str, Any], params: Dict[str, Any]) -> str:
+    def _run_sam(
+        self, mnemonic: str, value: Any, res: Dict[str, Any], params: Dict[str, Any]
+    ) -> str:
         fn = self.sam_dispatch.get(mnemonic)
         if not fn:
             return "SKIP"
@@ -515,7 +552,9 @@ class PIQIEvaluator:
             params = dict(params or {})
             params.setdefault("plausibility_cfg", self.plausibility_cfg)
             return fn(res, **params)
-        return fn(value if "LabResult_ValueIsPlausible" not in mnemonic else res, **params)
+        return fn(
+            value if "LabResult_ValueIsPlausible" not in mnemonic else res, **params
+        )
 
 
 def _default_ref_dir() -> Path:
@@ -529,6 +568,7 @@ def _default_ref_dir() -> Path:
 
 def load_loinc_codes_from_csv(path: str | None = None) -> set[str]:
     import csv
+
     if path is None:
         path = _default_ref_dir() / "loinc.csv"
     path = Path(path)
@@ -541,7 +581,11 @@ def load_loinc_codes_from_csv(path: str | None = None) -> set[str]:
         except Exception:
             dialect = csv.excel
         reader = csv.DictReader(f, dialect=dialect)
-        candidates = [c for c in (reader.fieldnames or []) if c and c.lower() in {"loinc_num", "loinc", "code"}]
+        candidates = [
+            c
+            for c in (reader.fieldnames or [])
+            if c and c.lower() in {"loinc_num", "loinc", "code"}
+        ]
         col = candidates[0] if candidates else (reader.fieldnames or [""])[0]
         for row in reader:
             code = (row.get(col) or "").strip().upper()
@@ -552,13 +596,18 @@ def load_loinc_codes_from_csv(path: str | None = None) -> set[str]:
 
 def load_cpt_codes_from_csv(path: str | None = None) -> set[str]:
     import csv
+
     if path is None:
         path = _default_ref_dir() / "cpt.csv"
     path = Path(path)
     codes: set[str] = set()
     with path.open(newline="", encoding="utf-8", errors="ignore") as f:
         reader = csv.DictReader(f)
-        candidates = [c for c in (reader.fieldnames or []) if c and c.lower() in {"code", "cpt", "cpt code", "cpt_code"}]
+        candidates = [
+            c
+            for c in (reader.fieldnames or [])
+            if c and c.lower() in {"code", "cpt", "cpt code", "cpt_code"}
+        ]
         col = candidates[0] if candidates else (reader.fieldnames or [""])[0]
         for row in reader:
             code = (row.get(col) or "").strip().upper()
