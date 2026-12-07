@@ -413,6 +413,35 @@ class SAM:
         system_param = (kwargs.get("system") or "").upper()
         allowed = value_sets.get(system_param, set())
 
+        if system_param == "RXNORM":
+            if not allowed:
+                raise ValueError("RxNorm membership requires a configured code set.")
+            if value is None:
+                return "SKIP"
+            if not isinstance(value, dict):
+                return "FAIL"
+
+            codings = value.get("coding", []) if "coding" in value else [value]
+            if not isinstance(codings, list):
+                return "FAIL"
+
+            for coding in codings:
+                if not isinstance(coding, dict):
+                    continue
+                code = coding.get("code")
+                system = coding.get("system")
+                display = coding.get("display")
+                if (
+                    isinstance(code, str)
+                    and isinstance(system, str)
+                    and isinstance(display, str)
+                    and display.strip()
+                    and system.strip() == "http://www.nlm.nih.gov/research/umls/rxnorm"
+                    and code.strip() in allowed
+                ):
+                    return "PASS"
+            return "FAIL"
+
         def is_valid(coding: Dict[str, Any]) -> bool:
             code = (coding.get("code") or "").strip().upper()
             system = (coding.get("system") or "").strip()
@@ -520,6 +549,7 @@ class PIQIEvaluator:
         loinc_codes: Optional[Set[str]] = None,
         cpt_codes: Optional[Set[str]] = None,
         plausibility_cfg: Optional[Dict[str, Any]] = None,
+        rxnorm_codes: Optional[Set[str]] = None,
     ):
         self.sam_defs: Dict[str, SamSpec] = self._load_sam_library(sam_library_path)
         self.plausibility_cfg = plausibility_cfg or {}
@@ -527,6 +557,9 @@ class PIQIEvaluator:
         self.value_sets: Dict[str, Set[str]] = {
             "LOINC": loinc_codes or set(),
             "CPT": cpt_codes or set(),
+            "RXNORM": set(rxnorm_codes) if rxnorm_codes is not None else {
+                "5640", "723", "308191", "310965"
+            },  # Verified DALI prototype subset, not all of RxNorm.
         }
         self.sam_dispatch: Dict[str, Callable[..., str]] = {
             "Attr_IsPopulated": SAM.Attr_IsPopulated,
