@@ -22,7 +22,7 @@ Extend by:
 
 from __future__ import annotations
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, time
 from typing import Any, Dict, List, Optional, Callable, Set
 import re
 import json
@@ -232,6 +232,25 @@ class SAM:
         return "PASS"
 
     @staticmethod
+    def Attr_IsTime(value: Any, **kwargs) -> str:
+        if value is None:
+            return "SKIP"
+        if not isinstance(value, str):
+            return "FAIL"
+        if value.strip() == "":
+            return "SKIP"
+
+        try:
+            parsed = time.fromisoformat(value)
+        except ValueError:
+            return "FAIL"
+
+        has_nonzero_time = any(
+            (parsed.hour, parsed.minute, parsed.second, parsed.microsecond)
+        )
+        return "PASS" if has_nonzero_time else "FAIL"
+
+    @staticmethod
     def Concept_HasCode(value: Any, **kwargs) -> str:
         if value is None:
             return "FAIL"
@@ -373,6 +392,7 @@ class PIQIEvaluator:
             "Attr_IsPopulated": SAM.Attr_IsPopulated,
             "Attr_IsNumeric": SAM.Attr_IsNumeric,
             "Attr_IsDate": SAM.Attr_IsDate,
+            "Attr_IsTime": SAM.Attr_IsTime,
             "Concept_HasCode": SAM.Concept_HasCode,
             "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(
                 value, value_sets=self.value_sets, **p
