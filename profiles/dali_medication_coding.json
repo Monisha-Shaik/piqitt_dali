@@ -1,0 +1,71 @@
+{
+  "profile": {
+    "name": "DALI Medication Coding",
+    "steps": [
+      {
+        "id": "Medication-complete",
+        "resource": "Medication",
+        "path": "code",
+        "sam": "Concept_IsComplete",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "Medication-membership",
+        "resource": "Medication",
+        "path": "code",
+        "sam": "Concept_IsValidMember",
+        "params": {
+          "system": "RXNORM"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "Medication-display",
+        "resource": "Medication",
+        "path": "code",
+        "sam": "DALI_RxNormDisplayMatches",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "AllergyIntolerance-complete",
+        "resource": "AllergyIntolerance",
+        "path": "code",
+        "sam": "Concept_IsComplete",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "AllergyIntolerance-membership",
+        "resource": "AllergyIntolerance",
+        "path": "code",
+        "sam": "Concept_IsValidMember",
+        "params": {
+          "system": "RXNORM"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "AllergyIntolerance-display",
+        "resource": "AllergyIntolerance",
+        "path": "code",
+        "sam": "DALI_RxNormDisplayMatches",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  }
+}

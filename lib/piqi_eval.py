@@ -615,6 +615,7 @@ class PIQIEvaluator:
             "Attr_InList": SAM.Attr_InList,
             "Concept_HasCodeSystem": SAM.Concept_HasCodeSystem,
             "Concept_HasDisplay": SAM.Concept_HasDisplay,
+            "Concept_HasCode": SAM.Concept_HasCode,
             "Concept_IsComplete": SAM.Concept_IsComplete,
             "DALI_RxNormDisplayMatches": SAM.DALI_RxNormDisplayMatches,
             "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(
