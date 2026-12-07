@@ -273,6 +273,17 @@ class SAM:
         return "PASS"
 
     @staticmethod
+    def Attr_IsTimestampTz(value: Any, **kwargs) -> str:
+        result = SAM.Attr_IsTimestamp(value)
+        if result != "PASS":
+            return result
+
+        has_timezone = re.search(
+            r"(?:Z|[+-][0-9]{2}:[0-9]{2})$", value
+        )
+        return "PASS" if has_timezone else "FAIL"
+
+    @staticmethod
     def Concept_HasCode(value: Any, **kwargs) -> str:
         if value is None:
             return "FAIL"
@@ -416,6 +427,7 @@ class PIQIEvaluator:
             "Attr_IsDate": SAM.Attr_IsDate,
             "Attr_IsTime": SAM.Attr_IsTime,
             "Attr_IsTimestamp": SAM.Attr_IsTimestamp,
+            "Attr_IsTimestampTz": SAM.Attr_IsTimestampTz,
             "Concept_HasCode": SAM.Concept_HasCode,
             "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(
                 value, value_sets=self.value_sets, **p
