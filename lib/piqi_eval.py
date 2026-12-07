@@ -278,10 +278,117 @@ class SAM:
         if result != "PASS":
             return result
 
-        has_timezone = re.search(
-            r"(?:Z|[+-][0-9]{2}:[0-9]{2})$", value
-        )
+        has_timezone = re.search(r"(?:Z|[+-][0-9]{2}:[0-9]{2})$", value)
         return "PASS" if has_timezone else "FAIL"
+
+    @staticmethod
+    def Attr_MatchesRegex(value: Any, Parameter_1: str = None, **kwargs) -> str:
+        if not isinstance(Parameter_1, str):
+            raise ValueError(
+                "Attr_MatchesRegex requires Parameter_1 "
+                "containing a regular expression."
+            )
+
+        try:
+            pattern = re.compile(Parameter_1)
+        except re.error as exc:
+            raise ValueError("Attr_MatchesRegex: invalid regular expression.") from exc
+
+        if value is None:
+            return "SKIP"
+        if not isinstance(value, str):
+            return "FAIL"
+        if value.strip() == "":
+            return "SKIP"
+
+        return "PASS" if pattern.fullmatch(value) else "FAIL"
+
+    @staticmethod
+    def Attr_InList(
+        value: Any,
+        Parameter_1: str = None,
+        enumerated_value_sets: dict = None,
+        **kwargs,
+    ) -> str:
+        # Parameter_1 identifies a configured list by mnemonic.
+        if not isinstance(Parameter_1, str) or not Parameter_1.strip():
+            raise ValueError("Attr_InList requires a value-set mnemonic.")
+
+        if not isinstance(enumerated_value_sets, dict):
+            raise ValueError("Attr_InList requires configured value sets.")
+
+        if Parameter_1 not in enumerated_value_sets:
+            raise ValueError(f"Unknown value set: {Parameter_1}")
+
+        allowed = enumerated_value_sets[Parameter_1]
+        if not isinstance(allowed, (list, tuple, set, frozenset)):
+            raise ValueError("The configured value set must be a collection.")
+
+        scalar_types = (str, int, float, bool)
+        if any(not isinstance(item, scalar_types) for item in allowed):
+            raise ValueError("Value-set members must be simple values.")
+
+        if value is None:
+            return "SKIP"
+        if isinstance(value, str) and value.strip() == "":
+            return "SKIP"
+        if not isinstance(value, scalar_types):
+            return "FAIL"
+
+        # Exact, case-sensitive matching; avoid treating True as 1.
+        matches = any(
+            type(value) is type(item) and value == item
+            for item in allowed
+        )
+        return "PASS" if matches else "FAIL"
+
+    @staticmethod
+    def _concept_codings(value: Any) -> list:
+        if not isinstance(value, dict):
+            return []
+
+        if "coding" in value:
+            codings = value["coding"]
+            if not isinstance(codings, list):
+                return []
+            return [item for item in codings if isinstance(item, dict)]
+
+        # Also support an individual FHIR Coding object.
+        if any(key in value for key in ("code", "system", "display")):
+            return [value]
+
+        return []
+
+    @staticmethod
+    def _has_text(value: Any) -> bool:
+        return isinstance(value, str) and bool(value.strip())
+
+    @staticmethod
+    def Concept_HasCodeSystem(value: Any, **kwargs) -> str:
+        found = any(
+            SAM._has_text(coding.get("system"))
+            for coding in SAM._concept_codings(value)
+        )
+        return "PASS" if found else "FAIL"
+
+    @staticmethod
+    def Concept_HasDisplay(value: Any, **kwargs) -> str:
+        found = any(
+            SAM._has_text(coding.get("display"))
+            for coding in SAM._concept_codings(value)
+        )
+        return "PASS" if found else "FAIL"
+
+    @staticmethod
+    def Concept_IsComplete(value: Any, **kwargs) -> str:
+        found = any(
+            all(
+                SAM._has_text(coding.get(field))
+                for field in ("code", "system", "display")
+            )
+            for coding in SAM._concept_codings(value)
+        )
+        return "PASS" if found else "FAIL"
 
     @staticmethod
     def Concept_HasCode(value: Any, **kwargs) -> str:
@@ -427,8 +534,12 @@ class PIQIEvaluator:
             "Attr_IsDate": SAM.Attr_IsDate,
             "Attr_IsTime": SAM.Attr_IsTime,
             "Attr_IsTimestamp": SAM.Attr_IsTimestamp,
+            "Attr_MatchesRegex": SAM.Attr_MatchesRegex,
             "Attr_IsTimestampTz": SAM.Attr_IsTimestampTz,
-            "Concept_HasCode": SAM.Concept_HasCode,
+            "Attr_InList": SAM.Attr_InList,
+            "Concept_HasCodeSystem": SAM.Concept_HasCodeSystem,
+            "Concept_HasDisplay": SAM.Concept_HasDisplay,
+            "Concept_IsComplete": SAM.Concept_IsComplete,
             "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(
                 value, value_sets=self.value_sets, **p
             ),
