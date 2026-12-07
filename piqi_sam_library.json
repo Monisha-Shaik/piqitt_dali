@@ -37,6 +37,15 @@
       "prerequisite": "Attr_IsPopulated"
     },
     {
+      "mnemonic": "Attr_MatchesRegex",
+      "dimension": "Accuracy.ValidFormat",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": {
+        "Parameter_1": "Regular Expression"
+      }
+    },
+    {
       "mnemonic": "Concept_HasCode",
       "dimension": "Availability.IsPopulated",
       "entity_type": "CodableConcept",
@@ -82,6 +91,34 @@
       "dimension": "Accuracy.Plausibility",
       "entity_type": "Observation",
       "prerequisite": "Observation_UnitAllowed"
+    },
+    {
+      "mnemonic": "Attr_InList",
+      "dimension": "Accuracy.ValidValue",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": {
+        "Parameter_1": "Enumerated_Valueset_Mnemonic"
+      },
+      "exec_type": "Value"
+    },
+    {
+      "mnemonic": "Concept_HasCodeSystem",
+      "dimension": "Availability.IsPopulated",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated"
+    },
+    {
+      "mnemonic": "Concept_HasDisplay",
+      "dimension": "Availability.IsPopulated",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated"
+    },
+    {
+      "mnemonic": "Concept_IsComplete",
+      "dimension": "Availability.Complete",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated"
     }
   ]
 }
