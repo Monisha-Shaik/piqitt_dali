@@ -119,6 +119,12 @@
       "dimension": "Availability.Complete",
       "entity_type": "CodableConcept",
       "prerequisite": "Attr_IsPopulated"
+    },
+    {
+      "mnemonic": "DALI_RxNormDisplayMatches",
+      "dimension": "Accuracy.InvalidValue",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated"
     }
   ]
 }
