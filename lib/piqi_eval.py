@@ -22,7 +22,7 @@ Extend by:
 
 from __future__ import annotations
 from dataclasses import dataclass
-from datetime import date, time
+from datetime import date, datetime, time
 from typing import Any, Dict, List, Optional, Callable, Set
 import re
 import json
@@ -251,6 +251,34 @@ class SAM:
         return "PASS" if has_nonzero_time else "FAIL"
 
     @staticmethod
+    def Attr_IsTimestamp(value: Any, **kwargs) -> str:
+        if value is None:
+            return "SKIP"
+        if not isinstance(value, str):
+            return "FAIL"
+        if value.strip() == "":
+            return "SKIP"
+
+        pattern = (
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T"
+            r"[0-9]{2}:[0-9]{2}:[0-9]{2}"
+            r"(?:\.[0-9]{1,6})?"
+            r"(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])?"
+        )
+        if not re.fullmatch(pattern, value):
+            return "FAIL"
+
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return "FAIL"
+
+        has_nonzero_time = any(
+            (parsed.hour, parsed.minute, parsed.second, parsed.microsecond)
+        )
+        return "PASS" if parsed.date() > date.min and has_nonzero_time else "FAIL"
+
+    @staticmethod
     def Concept_HasCode(value: Any, **kwargs) -> str:
         if value is None:
             return "FAIL"
@@ -393,6 +421,7 @@ class PIQIEvaluator:
             "Attr_IsNumeric": SAM.Attr_IsNumeric,
             "Attr_IsDate": SAM.Attr_IsDate,
             "Attr_IsTime": SAM.Attr_IsTime,
+            "Attr_IsTimestamp": SAM.Attr_IsTimestamp,
             "Concept_HasCode": SAM.Concept_HasCode,
             "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(
                 value, value_sets=self.value_sets, **p

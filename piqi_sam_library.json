@@ -25,6 +25,12 @@
       "prerequisite": "Attr_IsPopulated"
     },
     {
+      "mnemonic": "Attr_IsTimestamp",
+      "dimension": "Accuracy.ValidValue",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated"
+    },
+    {
       "mnemonic": "Concept_HasCode",
       "dimension": "Availability.IsPopulated",
       "entity_type": "CodableConcept",
