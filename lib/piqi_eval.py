@@ -241,14 +241,11 @@ class SAM:
             return "SKIP"
 
         try:
-            parsed = time.fromisoformat(value)
+            time.fromisoformat(value)
         except ValueError:
             return "FAIL"
 
-        has_nonzero_time = any(
-            (parsed.hour, parsed.minute, parsed.second, parsed.microsecond)
-        )
-        return "PASS" if has_nonzero_time else "FAIL"
+        return "PASS"
 
     @staticmethod
     def Attr_IsTimestamp(value: Any, **kwargs) -> str:
@@ -269,14 +266,11 @@ class SAM:
             return "FAIL"
 
         try:
-            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            datetime.fromisoformat(value.replace("Z", "+00:00"))
         except ValueError:
             return "FAIL"
 
-        has_nonzero_time = any(
-            (parsed.hour, parsed.minute, parsed.second, parsed.microsecond)
-        )
-        return "PASS" if parsed.date() > date.min and has_nonzero_time else "FAIL"
+        return "PASS"
 
     @staticmethod
     def Concept_HasCode(value: Any, **kwargs) -> str:
