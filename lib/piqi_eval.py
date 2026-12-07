@@ -460,6 +460,49 @@ class SAM:
         return "SKIP"
 
     @staticmethod
+    def DALI_RxNormDisplayMatches(value: Any, **kwargs) -> str:
+        # Project-specific check against the verified DALI RxNorm subset.
+        names = {
+            "5640": "ibuprofen",
+            "723": "amoxicillin",
+            "308191": "amoxicillin 500 MG Oral Capsule",
+            "310965": "ibuprofen 200 MG Oral Tablet",
+        }
+        rxnorm = "http://www.nlm.nih.gov/research/umls/rxnorm"
+
+        if value is None:
+            return "SKIP"
+        if not isinstance(value, dict):
+            return "FAIL"
+
+        codings = value.get("coding", []) if "coding" in value else [value]
+        if not isinstance(codings, list):
+            return "FAIL"
+
+        assessed = False
+        for coding in codings:
+            if not isinstance(coding, dict):
+                continue
+            system = coding.get("system")
+            code = coding.get("code")
+            if not isinstance(system, str) or system.strip() != rxnorm:
+                continue
+            if not isinstance(code, str) or code.strip() not in names:
+                continue
+
+            assessed = True
+            display = coding.get("display")
+            expected = names[code.strip()]
+            if (
+                isinstance(display, str)
+                and " ".join(display.split()).casefold()
+                == " ".join(expected.split()).casefold()
+            ):
+                return "PASS"
+
+        return "FAIL" if assessed else "SKIP"
+
+    @staticmethod
     def ObservationValue_IsNumeric(value: Any, **kwargs) -> str:
         if value is None:
             return "SKIP"
@@ -573,6 +616,7 @@ class PIQIEvaluator:
             "Concept_HasCodeSystem": SAM.Concept_HasCodeSystem,
             "Concept_HasDisplay": SAM.Concept_HasDisplay,
             "Concept_IsComplete": SAM.Concept_IsComplete,
+            "DALI_RxNormDisplayMatches": SAM.DALI_RxNormDisplayMatches,
             "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(
                 value, value_sets=self.value_sets, **p
             ),
