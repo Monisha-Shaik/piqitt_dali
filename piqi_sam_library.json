@@ -55,7 +55,7 @@
       "mnemonic": "Concept_IsValidMember",
       "dimension": "Conformity.InvalidMember",
       "entity_type": "CodableConcept",
-      "prerequisite": "Concept_HasCode",
+      "prerequisite": "Concept_IsComplete",
       "params_schema": {
         "system": [
           "LOINC",
