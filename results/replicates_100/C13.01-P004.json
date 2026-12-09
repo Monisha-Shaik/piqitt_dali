@@ -3,14 +3,110 @@
   "sendingFacility": null,
   "piqiIndex": 100.0,
   "piqiWeightedIndex": 100.0,
-  "numerator": 3,
-  "denominator": 3,
-  "weightedNumerator": 3.0,
-  "weightedDenominator": 3.0,
+  "numerator": 20,
+  "denominator": 20,
+  "weightedNumerator": 20.0,
+  "weightedDenominator": 20.0,
   "criticalFailureCount": 0,
   "details": [
     {
-      "stepId": "Medication-complete",
+      "stepId": "01-administration-patient",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "4b948894-4448-5522-b4b1-492edb3b9459",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/d83dde05-0526-5d64-8e43-62ace3fe38f0"
+      },
+      "valuePreview": "{\"reference\": \"Patient/d83dde05-0526-5d64-8e43-62ace3fe38f0\"}"
+    },
+    {
+      "stepId": "01-request-patient",
+      "resourceType": "MedicationRequest",
+      "resourceId": "235e349c-0253-5d4b-87c0-dc149181ca1f",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/d83dde05-0526-5d64-8e43-62ace3fe38f0"
+      },
+      "valuePreview": "{\"reference\": \"Patient/d83dde05-0526-5d64-8e43-62ace3fe38f0\"}"
+    },
+    {
+      "stepId": "01-observation-patient",
+      "resourceType": "Observation",
+      "resourceId": "657c7e62-f39d-5438-9ad5-84f3accd167a",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/d83dde05-0526-5d64-8e43-62ace3fe38f0"
+      },
+      "valuePreview": "{\"reference\": \"Patient/d83dde05-0526-5d64-8e43-62ace3fe38f0\"}"
+    },
+    {
+      "stepId": "01-observation-patient",
+      "resourceType": "Observation",
+      "resourceId": "7a423c73-4fae-5e89-88c8-0d604e5ad535",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/d83dde05-0526-5d64-8e43-62ace3fe38f0"
+      },
+      "valuePreview": "{\"reference\": \"Patient/d83dde05-0526-5d64-8e43-62ace3fe38f0\"}"
+    },
+    {
+      "stepId": "02-administered-drug-has-code",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "4b948894-4448-5522-b4b1-492edb3b9459",
+      "path": "medicationReference->code",
+      "sam": "Concept_HasCode",
+      "status": "PASS",
+      "dimension": "Availability.IsPopulated",
+      "mnemonic": "Concept_HasCode",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "310965",
+            "display": "ibuprofen 200 MG Oral Tablet"
+          }
+        ]
+      },
+      "valuePreview": "310965|http://www.nlm.nih.gov/research/umls/rxnorm (ibuprofen 200 MG Oral Tablet)"
+    },
+    {
+      "stepId": "03-drug-complete",
       "resourceType": "Medication",
       "resourceId": "d610c2f5-a460-55d3-bf9a-4799a4a3eb77",
       "path": "code",
@@ -34,7 +130,7 @@
       "valuePreview": "310965|http://www.nlm.nih.gov/research/umls/rxnorm (ibuprofen 200 MG Oral Tablet)"
     },
     {
-      "stepId": "Medication-membership",
+      "stepId": "03-drug-rxnorm-member",
       "resourceType": "Medication",
       "resourceId": "d610c2f5-a460-55d3-bf9a-4799a4a3eb77",
       "path": "code",
@@ -64,7 +160,7 @@
       "valuePreview": "310965|http://www.nlm.nih.gov/research/umls/rxnorm (ibuprofen 200 MG Oral Tablet)"
     },
     {
-      "stepId": "Medication-display",
+      "stepId": "03-drug-name-consistent",
       "resourceType": "Medication",
       "resourceId": "d610c2f5-a460-55d3-bf9a-4799a4a3eb77",
       "path": "code",
@@ -97,11 +193,239 @@
         ]
       },
       "valuePreview": "310965|http://www.nlm.nih.gov/research/umls/rxnorm (ibuprofen 200 MG Oral Tablet)"
+    },
+    {
+      "stepId": "04-outcome-to-administration",
+      "resourceType": "Observation",
+      "resourceId": "7a423c73-4fae-5e89-88c8-0d604e5ad535",
+      "path": "residual:/administration_documentation_id",
+      "sam": "DALI_LinkResolves",
+      "status": "PASS",
+      "dimension": "Availability.Missing",
+      "mnemonic": "DALI_LinkResolves",
+      "entity_type": "Element",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "type",
+          "description": "Expected FHIR resource type of the linked record",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
+      "severity": "standard",
+      "values": {
+        "reference": "MedicationAdministration/4b948894-4448-5522-b4b1-492edb3b9459"
+      },
+      "valuePreview": "{\"reference\": \"MedicationAdministration/4b948894-4448-5522-b4b1-492edb3b9459\"}"
+    },
+    {
+      "stepId": "06-reaction-time-format",
+      "resourceType": "Observation",
+      "resourceId": "657c7e62-f39d-5438-9ad5-84f3accd167a",
+      "path": "effectivePeriod.start",
+      "sam": "Attr_IsTimestamp",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsTimestamp",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "critical",
+      "values": "2024-07-10T09:35:00-04:00",
+      "valuePreview": "2024-07-10T09:35:00-04:00"
+    },
+    {
+      "stepId": "06-reaction-time-past",
+      "resourceType": "Observation",
+      "resourceId": "657c7e62-f39d-5438-9ad5-84f3accd167a",
+      "path": "effectivePeriod.start",
+      "sam": "Attr_IsPastDate",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsPastDate",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": "2024-07-10T09:35:00-04:00",
+      "valuePreview": "2024-07-10T09:35:00-04:00"
+    },
+    {
+      "stepId": "07-administration-completed",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "4b948894-4448-5522-b4b1-492edb3b9459",
+      "path": "status",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "standard",
+      "values": "completed",
+      "valuePreview": "completed"
+    },
+    {
+      "stepId": "08-administration-time-format",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "4b948894-4448-5522-b4b1-492edb3b9459",
+      "path": "effectiveDateTime",
+      "sam": "Attr_IsTimestamp",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsTimestamp",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "critical",
+      "values": "2024-07-10T09:20:00-04:00",
+      "valuePreview": "2024-07-10T09:20:00-04:00"
+    },
+    {
+      "stepId": "08-administration-time-past",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "4b948894-4448-5522-b4b1-492edb3b9459",
+      "path": "effectiveDateTime",
+      "sam": "Attr_IsPastDate",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsPastDate",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": "2024-07-10T09:20:00-04:00",
+      "valuePreview": "2024-07-10T09:20:00-04:00"
+    },
+    {
+      "stepId": "09-administration-has-outcome",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "4b948894-4448-5522-b4b1-492edb3b9459",
+      "path": "id",
+      "sam": "DALI_AdministrationHasOutcome",
+      "status": "PASS",
+      "dimension": "Availability.Missing",
+      "mnemonic": "DALI_AdministrationHasOutcome",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "critical",
+      "values": "4b948894-4448-5522-b4b1-492edb3b9459",
+      "valuePreview": "4b948894-4448-5522-b4b1-492edb3b9459"
+    },
+    {
+      "stepId": "09-outcome-value",
+      "resourceType": "Observation",
+      "resourceId": "7a423c73-4fae-5e89-88c8-0d604e5ad535",
+      "path": "valueCodeableConcept.coding.code",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "standard",
+      "values": "nonallergic_reaction",
+      "valuePreview": "nonallergic_reaction"
+    },
+    {
+      "stepId": "10-period-complete",
+      "resourceType": "Observation",
+      "resourceId": "7a423c73-4fae-5e89-88c8-0d604e5ad535",
+      "path": "range:effectivePeriod",
+      "sam": "RangeValue_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.IsComplete",
+      "mnemonic": "RangeValue_IsComplete",
+      "entity_type": "RangeValue",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "lowValue": "2024-07-10T09:20:00-04:00",
+        "highValue": "2024-07-11T09:20:00-04:00",
+        "text": "2024-07-10T09:20:00-04:00 to 2024-07-11T09:20:00-04:00"
+      },
+      "valuePreview": "2024-07-10T09:20:00-04:00 - 2024-07-11T09:20:00-04:00"
+    },
+    {
+      "stepId": "10-period-valid",
+      "resourceType": "Observation",
+      "resourceId": "7a423c73-4fae-5e89-88c8-0d604e5ad535",
+      "path": "range:effectivePeriod",
+      "sam": "RangeValue_IsValid",
+      "status": "PASS",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "RangeValue_IsValid",
+      "entity_type": "RangeValue",
+      "prerequisite": "RangeValue_IsComplete",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "lowValue": "2024-07-10T09:20:00-04:00",
+        "highValue": "2024-07-11T09:20:00-04:00",
+        "text": "2024-07-10T09:20:00-04:00 to 2024-07-11T09:20:00-04:00"
+      },
+      "valuePreview": "2024-07-10T09:20:00-04:00 - 2024-07-11T09:20:00-04:00"
+    },
+    {
+      "stepId": "10-outcome-after-administration",
+      "resourceType": "Observation",
+      "resourceId": "7a423c73-4fae-5e89-88c8-0d604e5ad535",
+      "path": "residual:/administration_documentation_id",
+      "sam": "DALI_OutcomeAfterAdministration",
+      "status": "PASS",
+      "dimension": "Plausibility.TemporallyImplausible",
+      "mnemonic": "DALI_OutcomeAfterAdministration",
+      "entity_type": "Element",
+      "prerequisite": "DALI_LinkResolves",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "MedicationAdministration/4b948894-4448-5522-b4b1-492edb3b9459"
+      },
+      "valuePreview": "{\"reference\": \"MedicationAdministration/4b948894-4448-5522-b4b1-492edb3b9459\"}"
+    },
+    {
+      "stepId": "11-reaction-classification",
+      "resourceType": "Observation",
+      "resourceId": "657c7e62-f39d-5438-9ad5-84f3accd167a",
+      "path": "residual:/classification",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "critical",
+      "values": "nonallergic_reaction",
+      "valuePreview": "nonallergic_reaction"
     }
   ],
   "patient": "C13.01-P004",
   "scenario": "C13.01",
   "fhir_id": "d83dde05-0526-5d64-8e43-62ace3fe38f0",
   "resourcesRead": 13,
-  "profile": "DALI Medication Coding"
+  "profile": "DALI CDR Data Quality"
 }

@@ -1,12 +1,12 @@
 {
-  "profile": "DALI Medication Coding",
+  "profile": "DALI CDR Data Quality",
   "corpus": "MediLacra DALI, 10 scenarios x 10 patients",
   "fhir_repository": "http://localhost:8081/fhir",
   "summary": {
     "patients": 100,
-    "meanPiqiIndex": 100.0,
-    "minPiqiIndex": 100.0,
-    "patientsWithCriticalFailures": 0
+    "meanPiqiIndex": 99.36,
+    "minPiqiIndex": 96.43,
+    "patientsWithCriticalFailures": 20
   },
   "patients": [
     {
@@ -15,8 +15,8 @@
       "fhir_id": "e22ac1f3-c97c-5dbf-9c58-11114e58290a",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -25,8 +25,8 @@
       "fhir_id": "1fb3bd55-dac8-5ff5-a602-a7285284391e",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -35,8 +35,8 @@
       "fhir_id": "37dc8f2f-b8b0-5c2a-a4e6-01302bc6410d",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -45,8 +45,8 @@
       "fhir_id": "5a301bbf-0bdc-50cf-a350-f25529fb448c",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -55,8 +55,8 @@
       "fhir_id": "b2339bcf-1406-5ff1-8754-863893fedfbd",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -65,8 +65,8 @@
       "fhir_id": "4b3426f2-75da-528f-ad82-d3b9aefda759",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -75,8 +75,8 @@
       "fhir_id": "441c2837-344f-58f5-a4d0-c74022503d25",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -85,8 +85,8 @@
       "fhir_id": "03876e16-d1d6-52ad-a292-8b28bf735ed2",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -95,8 +95,8 @@
       "fhir_id": "b61921e6-869e-5bf0-b341-de1f243ea1dd",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -105,8 +105,8 @@
       "fhir_id": "46880036-2da2-539b-96ab-b401d1c3d7b0",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -115,8 +115,8 @@
       "fhir_id": "0724e56a-4654-5c7f-95e3-3d1efc524445",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -125,8 +125,8 @@
       "fhir_id": "e7dd9bb4-be65-55aa-a103-af9029ca9eeb",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -135,8 +135,8 @@
       "fhir_id": "4f3de3eb-a13e-57e6-8a32-2995ae371b36",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -145,8 +145,8 @@
       "fhir_id": "0fd2d7fd-7f21-56e4-b30f-f092e3207060",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -155,8 +155,8 @@
       "fhir_id": "92dd08bd-07cc-5adf-b117-d9e794b0e116",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -165,8 +165,8 @@
       "fhir_id": "68557443-cec5-522b-b594-9f729af8e572",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -175,8 +175,8 @@
       "fhir_id": "9c3f5375-6fe7-5d2d-ac7b-f6124bf1020d",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -185,8 +185,8 @@
       "fhir_id": "0248121e-f452-5b1b-8152-99b44910ceb7",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -195,8 +195,8 @@
       "fhir_id": "b8722abc-81bd-50d3-bbfa-38a5ad2b472b",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -205,8 +205,8 @@
       "fhir_id": "424a9d2a-5f8d-5b07-8e75-e22f6ccca2e0",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -214,100 +214,100 @@
       "scenario": "C02.01",
       "fhir_id": "82b3b7d7-64d0-5d29-a701-276b1fd22959",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P002",
       "scenario": "C02.01",
       "fhir_id": "c07944a2-0b38-5893-acd1-3feca1f4fd29",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P003",
       "scenario": "C02.01",
       "fhir_id": "3502858f-b92c-572a-bc63-2554c916fce1",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P004",
       "scenario": "C02.01",
       "fhir_id": "54c3b56a-dea5-5b34-b371-ab14c3f64e2f",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P005",
       "scenario": "C02.01",
       "fhir_id": "22cd09f6-4626-558b-ba97-56ec2af0908e",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P006",
       "scenario": "C02.01",
       "fhir_id": "2a7b3ef1-e3bc-566f-b1e1-1ea790847a7d",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P007",
       "scenario": "C02.01",
       "fhir_id": "261c1210-e387-530f-8b2e-fad90f38723d",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P008",
       "scenario": "C02.01",
       "fhir_id": "95f78a2e-2cd5-56e8-b2b7-1086147fb662",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P009",
       "scenario": "C02.01",
       "fhir_id": "d5fa36ac-5e71-5e08-a2af-0d7be21d028d",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C02.01-P010",
       "scenario": "C02.01",
       "fhir_id": "c896ddd6-fd7b-5f0d-88f6-5cf4ae301b75",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C03-P001",
@@ -315,8 +315,8 @@
       "fhir_id": "3d9555cd-bb6f-5df6-bfbd-6d38c7f8fce7",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -325,8 +325,8 @@
       "fhir_id": "6801ce7f-9850-56c9-aba0-2c862a495aec",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -335,8 +335,8 @@
       "fhir_id": "22e0c270-ffe5-5c80-90fe-1fbe6bb05f58",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -345,8 +345,8 @@
       "fhir_id": "66702044-dcd5-5e95-b421-1df68e0db053",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -355,8 +355,8 @@
       "fhir_id": "1ad58a09-0729-5077-8122-d6e140bd4493",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -365,8 +365,8 @@
       "fhir_id": "7d745a67-179a-5dc6-9cfd-f1ba7bbf377f",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -375,8 +375,8 @@
       "fhir_id": "dcc5bdf2-a2de-57ab-82b4-e9d4666020d7",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -385,8 +385,8 @@
       "fhir_id": "f809d065-137f-5432-86ec-ebe7c019ff46",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -395,8 +395,8 @@
       "fhir_id": "c4ef661b-b266-5cbb-8719-4548244f8c40",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -405,8 +405,8 @@
       "fhir_id": "feb289c4-eadd-5ef9-914b-5b1c2218b607",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -415,8 +415,8 @@
       "fhir_id": "3078347e-46b5-5a3c-8cc3-9469516b3584",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -425,8 +425,8 @@
       "fhir_id": "daecdfc1-bed6-564d-b8c0-47c0452feade",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -435,8 +435,8 @@
       "fhir_id": "7832040e-dc20-5dbb-b8f8-249884a6f582",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -445,8 +445,8 @@
       "fhir_id": "5d9a8d1e-e5c4-5804-814e-d760c027c723",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -455,8 +455,8 @@
       "fhir_id": "7817681a-8b07-568b-afda-1ac6846fdfdc",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -465,8 +465,8 @@
       "fhir_id": "b490e649-8e36-5dda-a3ed-832e69cb8dc8",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -475,8 +475,8 @@
       "fhir_id": "53970328-cbb9-51de-b84f-bbfa93223dd9",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -485,8 +485,8 @@
       "fhir_id": "1464e0e6-e7c3-56c7-ab23-00a86d123eec",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -495,8 +495,8 @@
       "fhir_id": "ccdb4aa5-c5cd-55d1-b3c1-866ee90aa0fd",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -505,8 +505,8 @@
       "fhir_id": "266cfc6c-ab43-536f-9940-4d68b2b975b6",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -515,8 +515,8 @@
       "fhir_id": "61848400-12b4-5dc0-a573-152e077d7504",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -525,8 +525,8 @@
       "fhir_id": "c93aab69-9eed-57ba-b49a-25637973f571",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -535,8 +535,8 @@
       "fhir_id": "8abcb3a2-b1d7-5dc8-a611-b8714b694355",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -545,8 +545,8 @@
       "fhir_id": "0577bd93-26ef-51fd-b5ef-1d5cb11af523",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -555,8 +555,8 @@
       "fhir_id": "8d11d2c1-c6c2-5bb9-a92c-71b95fc53a1d",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -565,8 +565,8 @@
       "fhir_id": "506a200d-c65b-5819-bbc1-e9cb7d906941",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -575,8 +575,8 @@
       "fhir_id": "47312dcf-9d98-57c0-a697-fe1a5124bc1e",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -585,8 +585,8 @@
       "fhir_id": "2030eb8a-9b27-5de3-93fd-d5b372b4adf4",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -595,8 +595,8 @@
       "fhir_id": "b570a618-784b-524f-8427-6d1d339715df",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -605,8 +605,8 @@
       "fhir_id": "886a9fd6-6334-5678-a0dd-21702052961e",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -615,8 +615,8 @@
       "fhir_id": "f8b937f7-8233-5e13-a74a-eef9768b129d",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -625,8 +625,8 @@
       "fhir_id": "6fdb2cb5-77c0-504b-ac7c-aede73799615",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -635,8 +635,8 @@
       "fhir_id": "1c2196a5-02f2-587c-ad40-125a09dc0e29",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -645,8 +645,8 @@
       "fhir_id": "782a08c0-97f7-5d4c-8de6-8db076f0560d",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -655,8 +655,8 @@
       "fhir_id": "c5e92458-fb61-5668-b78f-589bc63370de",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -665,8 +665,8 @@
       "fhir_id": "7c2f41d4-564d-5aa8-b305-0e9d88d76163",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -675,8 +675,8 @@
       "fhir_id": "79729666-64f8-538f-9560-8c8b0bbfa448",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -685,8 +685,8 @@
       "fhir_id": "df190527-07be-5364-95c9-07bdb73588b4",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -695,8 +695,8 @@
       "fhir_id": "482f40dc-7fb0-5f9e-8d69-4b7e56d9f8eb",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -705,8 +705,8 @@
       "fhir_id": "0680e187-9951-5b40-82a6-4fc61c1efb5e",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -714,100 +714,100 @@
       "scenario": "C04",
       "fhir_id": "fb2fe4f9-2c7f-510e-88fc-07b32e50a45c",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P002",
       "scenario": "C04",
       "fhir_id": "eb32c7d6-e8a5-5495-9d24-ae79aebccd88",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P003",
       "scenario": "C04",
       "fhir_id": "9aa79ccd-1d9f-5309-adca-87b0c38cebe2",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P004",
       "scenario": "C04",
       "fhir_id": "9346b0ed-95ad-5eeb-b97a-33f420d19ded",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P005",
       "scenario": "C04",
       "fhir_id": "5d299965-2b9f-595e-8047-530ede0d85f9",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P006",
       "scenario": "C04",
       "fhir_id": "9450afd2-4a18-581a-850e-6e58a9880582",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P007",
       "scenario": "C04",
       "fhir_id": "23caa4fb-6cfb-57c4-8656-9e514db03b7b",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P008",
       "scenario": "C04",
       "fhir_id": "64947a41-1ecd-5289-8dff-2331a1f01f65",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P009",
       "scenario": "C04",
       "fhir_id": "046cae8c-756c-5a38-a6bf-44ebe0ee0577",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C04-P010",
       "scenario": "C04",
       "fhir_id": "8af8b4a5-bb6c-5d2c-94a4-2ee1e4d4e29e",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C11-P001",
@@ -815,8 +815,8 @@
       "fhir_id": "b99b8ae2-a7e9-5eb2-9e81-c5960b252b1f",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -825,8 +825,8 @@
       "fhir_id": "5f399414-2e92-535f-a49c-eb496eca15fa",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -835,8 +835,8 @@
       "fhir_id": "bc970fcf-ad21-5a09-996a-f8ebd5cfe9da",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -845,8 +845,8 @@
       "fhir_id": "d8e20396-05ad-53b1-adb3-96e45ed92f71",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -855,8 +855,8 @@
       "fhir_id": "0187ac69-36da-52e5-be1e-d2c83cd46f33",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -865,8 +865,8 @@
       "fhir_id": "4f8f6b03-03f4-53d8-8d16-c0c6d1820663",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -875,8 +875,8 @@
       "fhir_id": "22aa11de-5563-598e-9654-cc6f6f55f2f8",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -885,8 +885,8 @@
       "fhir_id": "ccaaa372-82b4-5109-a126-8b35faa12ada",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -895,8 +895,8 @@
       "fhir_id": "8fafc0c0-b04f-586d-a9ff-c5847cdbb120",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -905,8 +905,8 @@
       "fhir_id": "74a2f1f1-ca03-5af6-a216-87c5a0e50f7c",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -915,8 +915,8 @@
       "fhir_id": "70db2ce1-d388-514f-9730-a0ef156a658f",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -925,8 +925,8 @@
       "fhir_id": "58cf065e-4533-581d-9c88-41811c935f26",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -935,8 +935,8 @@
       "fhir_id": "1bd37a0e-f635-5b8f-a490-46d13dbd7144",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -945,8 +945,8 @@
       "fhir_id": "d83dde05-0526-5d64-8e43-62ace3fe38f0",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -955,8 +955,8 @@
       "fhir_id": "0d1b3a1a-80c6-545e-932a-9c84a09967b9",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -965,8 +965,8 @@
       "fhir_id": "a5ddc36d-e991-5afe-bdaf-e579c9c441dc",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -975,8 +975,8 @@
       "fhir_id": "ee79a2ae-09d7-58ee-837b-078fa5384895",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -985,8 +985,8 @@
       "fhir_id": "19fe565c-81f4-57ac-a540-7c6437b58c80",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -995,8 +995,8 @@
       "fhir_id": "0d79bde9-cf07-54d6-af13-994e69189b84",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -1005,8 +1005,8 @@
       "fhir_id": "dc6abaea-a28a-5ed0-a242-804a7ef63117",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     }
   ]

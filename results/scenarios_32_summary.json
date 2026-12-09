@@ -1,12 +1,12 @@
 {
-  "profile": "DALI Medication Coding",
+  "profile": "DALI CDR Data Quality",
   "corpus": "MediLacra DALI, 32 registered scenarios, 1 patient each",
   "fhir_repository": "http://localhost:8081/fhir",
   "summary": {
     "patients": 32,
-    "meanPiqiIndex": 92.19,
-    "minPiqiIndex": 50.0,
-    "patientsWithCriticalFailures": 0
+    "meanPiqiIndex": 97.03,
+    "minPiqiIndex": 85.71,
+    "patientsWithCriticalFailures": 4
   },
   "patients": [
     {
@@ -15,8 +15,8 @@
       "fhir_id": "bcca4d50-8838-5cab-8983-777f1d124221",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -25,8 +25,8 @@
       "fhir_id": "64bb08f2-40f0-54bf-b3b5-fb480223c69b",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -34,10 +34,10 @@
       "scenario": "C02.01",
       "fhir_id": "09af2a41-7ecb-5f1d-85e5-f11ce38b9f30",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C03",
@@ -45,8 +45,8 @@
       "fhir_id": "e0dda11e-27fc-5501-bf92-939f36e064b6",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -55,8 +55,8 @@
       "fhir_id": "f1efbd48-37cd-54be-881e-963423a69641",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -65,8 +65,8 @@
       "fhir_id": "c6e70e76-206d-5084-9b08-ff5209806ec1",
       "resourcesRead": 19,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 41,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -75,8 +75,8 @@
       "fhir_id": "daa038f5-8958-5eb8-aaa1-588d64075323",
       "resourcesRead": 20,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 46,
+      "denominator": 46,
       "criticalFailureCount": 0
     },
     {
@@ -84,9 +84,9 @@
       "scenario": "C03.05",
       "fhir_id": "78e83c9a-3dbf-5e08-b468-352c6923ce0a",
       "resourcesRead": 19,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "piqiIndex": 97.56,
+      "numerator": 40,
+      "denominator": 41,
       "criticalFailureCount": 0
     },
     {
@@ -94,10 +94,10 @@
       "scenario": "C04",
       "fhir_id": "172752c6-fe6f-5b3f-a6ba-e4282f50e929",
       "resourcesRead": 18,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 97.14,
+      "numerator": 34,
+      "denominator": 35,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C05",
@@ -105,8 +105,8 @@
       "fhir_id": "13250f7e-9494-5a21-bd38-477c09cf5e83",
       "resourcesRead": 24,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 54,
+      "denominator": 54,
       "criticalFailureCount": 0
     },
     {
@@ -114,9 +114,9 @@
       "scenario": "C06.01",
       "fhir_id": "dcdb1ec5-8574-5586-8069-f753f10a474c",
       "resourcesRead": 14,
-      "piqiIndex": 50.0,
-      "numerator": 3,
-      "denominator": 6,
+      "piqiIndex": 85.71,
+      "numerator": 24,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -124,9 +124,9 @@
       "scenario": "C06.02",
       "fhir_id": "a0e70001-79d2-58e3-baef-2ee0c84ce094",
       "resourcesRead": 14,
-      "piqiIndex": 50.0,
-      "numerator": 3,
-      "denominator": 6,
+      "piqiIndex": 85.71,
+      "numerator": 24,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -134,9 +134,9 @@
       "scenario": "C06.03",
       "fhir_id": "0ba0622b-2341-55f5-b6f8-96a549f48c38",
       "resourcesRead": 14,
-      "piqiIndex": 50.0,
-      "numerator": 3,
-      "denominator": 6,
+      "piqiIndex": 85.71,
+      "numerator": 24,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -144,9 +144,9 @@
       "scenario": "C06.04",
       "fhir_id": "d69b8d2c-ac0a-597a-b857-8c5febeb2e6c",
       "resourcesRead": 14,
-      "piqiIndex": 50.0,
-      "numerator": 3,
-      "denominator": 6,
+      "piqiIndex": 89.29,
+      "numerator": 25,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -154,9 +154,9 @@
       "scenario": "C06.05",
       "fhir_id": "30c78033-2832-580d-9bbf-1c13b4ab30d2",
       "resourcesRead": 14,
-      "piqiIndex": 66.67,
-      "numerator": 4,
-      "denominator": 6,
+      "piqiIndex": 92.86,
+      "numerator": 26,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -164,9 +164,9 @@
       "scenario": "C06.06",
       "fhir_id": "f44d2a46-b8d9-5888-a4c8-4670d67be92f",
       "resourcesRead": 14,
-      "piqiIndex": 83.33,
-      "numerator": 5,
-      "denominator": 6,
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -174,9 +174,9 @@
       "scenario": "C06.07",
       "fhir_id": "1da70656-bf07-523e-a2c7-01c68d82352a",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -184,19 +184,19 @@
       "scenario": "C06.08",
       "fhir_id": "5b6c38e9-0822-53c6-961b-5fa76f9961f6",
       "resourcesRead": 12,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 88.89,
+      "numerator": 16,
+      "denominator": 18,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C06.09",
       "scenario": "C06.09",
       "fhir_id": "dfefc349-da60-5c47-9476-47344903886b",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -205,8 +205,8 @@
       "fhir_id": "4f53baa3-f349-5f74-8024-0c39aa2fc48e",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -215,8 +215,8 @@
       "fhir_id": "2912e684-4a2d-5ff5-b8f9-6c4e1132ef56",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -225,8 +225,8 @@
       "fhir_id": "d774e7d6-62ea-5d3d-9b01-5529fd7183ce",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -234,10 +234,10 @@
       "scenario": "C06.13",
       "fhir_id": "cb4e57c0-19be-5cbd-b4b9-32f62b9b7b13",
       "resourcesRead": 14,
-      "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
-      "criticalFailureCount": 0
+      "piqiIndex": 96.43,
+      "numerator": 27,
+      "denominator": 28,
+      "criticalFailureCount": 1
     },
     {
       "patient": "C06.14",
@@ -245,8 +245,8 @@
       "fhir_id": "d9417764-a7dc-5ba5-a082-12ab3fa19e11",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -255,8 +255,8 @@
       "fhir_id": "8ce1f2cb-46f3-5332-9d83-4c7e82a7f8ef",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -265,8 +265,8 @@
       "fhir_id": "25b7d4b8-7d58-58ea-8c8f-fbc820cd36b7",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -275,8 +275,8 @@
       "fhir_id": "d3475d3d-d89b-579c-a97a-a7bdbe04975f",
       "resourcesRead": 15,
       "piqiIndex": 100.0,
-      "numerator": 9,
-      "denominator": 9,
+      "numerator": 36,
+      "denominator": 36,
       "criticalFailureCount": 0
     },
     {
@@ -285,8 +285,8 @@
       "fhir_id": "9b59a731-4772-51fb-8bf9-609ec0d97b1b",
       "resourcesRead": 17,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 29,
+      "denominator": 29,
       "criticalFailureCount": 0
     },
     {
@@ -295,8 +295,8 @@
       "fhir_id": "21bec205-aaac-588d-a59e-f279704eb295",
       "resourcesRead": 14,
       "piqiIndex": 100.0,
-      "numerator": 6,
-      "denominator": 6,
+      "numerator": 28,
+      "denominator": 28,
       "criticalFailureCount": 0
     },
     {
@@ -305,8 +305,8 @@
       "fhir_id": "4077a745-9471-5af0-b875-c0973b98361c",
       "resourcesRead": 13,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 20,
+      "denominator": 20,
       "criticalFailureCount": 0
     },
     {
@@ -315,8 +315,8 @@
       "fhir_id": "89bc0f34-cc3f-5300-88a8-143a3881fb18",
       "resourcesRead": 11,
       "piqiIndex": 100.0,
-      "numerator": 3,
-      "denominator": 3,
+      "numerator": 16,
+      "denominator": 16,
       "criticalFailureCount": 0
     },
     {
@@ -325,8 +325,8 @@
       "fhir_id": "cfaffd48-9913-57b8-b195-bbae7dd0791c",
       "resourcesRead": 23,
       "piqiIndex": 100.0,
-      "numerator": 12,
-      "denominator": 12,
+      "numerator": 56,
+      "denominator": 56,
       "criticalFailureCount": 0
     }
   ]
