@@ -1,16 +1,207 @@
 {
   "messageId": null,
   "sendingFacility": null,
-  "piqiIndex": 100.0,
-  "piqiWeightedIndex": 100.0,
-  "numerator": 6,
-  "denominator": 6,
-  "weightedNumerator": 6.0,
-  "weightedDenominator": 6.0,
-  "criticalFailureCount": 0,
+  "piqiIndex": 88.89,
+  "piqiWeightedIndex": 88.89,
+  "numerator": 16,
+  "denominator": 18,
+  "weightedNumerator": 16.0,
+  "weightedDenominator": 18.0,
+  "criticalFailureCount": 1,
   "details": [
     {
-      "stepId": "Medication-complete",
+      "stepId": "01-allergy-patient",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
+      "path": "patient",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/5b6c38e9-0822-53c6-961b-5fa76f9961f6"
+      },
+      "valuePreview": "{\"reference\": \"Patient/5b6c38e9-0822-53c6-961b-5fa76f9961f6\"}"
+    },
+    {
+      "stepId": "01-administration-patient",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "ebce347b-242c-5220-bd12-5a2e7a6ea29c",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/5b6c38e9-0822-53c6-961b-5fa76f9961f6"
+      },
+      "valuePreview": "{\"reference\": \"Patient/5b6c38e9-0822-53c6-961b-5fa76f9961f6\"}"
+    },
+    {
+      "stepId": "01-request-patient",
+      "resourceType": "MedicationRequest",
+      "resourceId": "7663eff2-a5ec-5bb8-ac1f-62dc83a2b9a6",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/5b6c38e9-0822-53c6-961b-5fa76f9961f6"
+      },
+      "valuePreview": "{\"reference\": \"Patient/5b6c38e9-0822-53c6-961b-5fa76f9961f6\"}"
+    },
+    {
+      "stepId": "02-allergen-has-code",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
+      "path": "code",
+      "sam": "Concept_HasCode",
+      "status": "PASS",
+      "dimension": "Availability.IsPopulated",
+      "mnemonic": "Concept_HasCode",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "723",
+            "display": "Amoxicillin"
+          }
+        ]
+      },
+      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+    },
+    {
+      "stepId": "02-administered-drug-has-code",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "ebce347b-242c-5220-bd12-5a2e7a6ea29c",
+      "path": "medicationReference->code",
+      "sam": "Concept_HasCode",
+      "status": "PASS",
+      "dimension": "Availability.IsPopulated",
+      "mnemonic": "Concept_HasCode",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule"
+          }
+        ]
+      },
+      "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
+    },
+    {
+      "stepId": "03-allergen-complete",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "723",
+            "display": "Amoxicillin"
+          }
+        ]
+      },
+      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+    },
+    {
+      "stepId": "03-allergen-rxnorm-member",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
+      "path": "code",
+      "sam": "Concept_IsValidMember",
+      "status": "PASS",
+      "dimension": "Conformance.Incompatible",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "723",
+            "display": "Amoxicillin"
+          }
+        ]
+      },
+      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+    },
+    {
+      "stepId": "03-allergen-name-consistent",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
+      "path": "code",
+      "sam": "Concept_IsConsistent",
+      "status": "PASS",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "Concept_IsConsistent",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsValidMember",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic, passed to the prerequisite Concept_IsValidMember",
+          "type": "Code_System_Identifier"
+        },
+        {
+          "name": "Parameter_1",
+          "description": "Similarity tolerance percentage (default 90)",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "723",
+            "display": "Amoxicillin"
+          }
+        ]
+      },
+      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+    },
+    {
+      "stepId": "03-drug-complete",
       "resourceType": "Medication",
       "resourceId": "a4f9138a-3ea2-579c-8325-d0047946f611",
       "path": "code",
@@ -34,7 +225,7 @@
       "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
     },
     {
-      "stepId": "Medication-membership",
+      "stepId": "03-drug-rxnorm-member",
       "resourceType": "Medication",
       "resourceId": "a4f9138a-3ea2-579c-8325-d0047946f611",
       "path": "code",
@@ -64,7 +255,7 @@
       "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
     },
     {
-      "stepId": "Medication-display",
+      "stepId": "03-drug-name-consistent",
       "resourceType": "Medication",
       "resourceId": "a4f9138a-3ea2-579c-8325-d0047946f611",
       "path": "code",
@@ -99,98 +290,139 @@
       "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
     },
     {
-      "stepId": "AllergyIntolerance-complete",
+      "stepId": "04-label-to-reaction",
       "resourceType": "AllergyIntolerance",
       "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
-      "path": "code",
-      "sam": "Concept_IsComplete",
+      "path": "residual:/reaction_details/*/reaction_documentation_id",
+      "sam": "Attr_IsPopulated",
+      "status": "FAIL",
+      "dimension": "Availability.Populated",
+      "mnemonic": "Attr_IsPopulated",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": null,
+      "valuePreview": null
+    },
+    {
+      "stepId": "05-clinical-status",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
+      "path": "clinicalStatus.coding.code",
+      "sam": "Attr_InList",
       "status": "PASS",
-      "dimension": "Availability.Complete",
-      "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConceptAttribute",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "critical",
+      "values": "active",
+      "valuePreview": "active"
+    },
+    {
+      "stepId": "07-administration-completed",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "ebce347b-242c-5220-bd12-5a2e7a6ea29c",
+      "path": "status",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "standard",
+      "values": "completed",
+      "valuePreview": "completed"
+    },
+    {
+      "stepId": "08-administration-time-format",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "ebce347b-242c-5220-bd12-5a2e7a6ea29c",
+      "path": "effectiveDateTime",
+      "sam": "Attr_IsTimestamp",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsTimestamp",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "critical",
+      "values": "2024-07-10T09:20:00-04:00",
+      "valuePreview": "2024-07-10T09:20:00-04:00"
+    },
+    {
+      "stepId": "08-administration-time-past",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "ebce347b-242c-5220-bd12-5a2e7a6ea29c",
+      "path": "effectiveDateTime",
+      "sam": "Attr_IsPastDate",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsPastDate",
+      "entity_type": "SimpleAttribute",
       "prerequisite": "Attr_IsPopulated",
       "params_schema": null,
       "severity": "standard",
-      "values": {
-        "coding": [
-          {
-            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-            "code": "723",
-            "display": "Amoxicillin"
-          }
-        ]
-      },
-      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+      "values": "2024-07-10T09:20:00-04:00",
+      "valuePreview": "2024-07-10T09:20:00-04:00"
     },
     {
-      "stepId": "AllergyIntolerance-membership",
-      "resourceType": "AllergyIntolerance",
-      "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
-      "path": "code",
-      "sam": "Concept_IsValidMember",
-      "status": "PASS",
-      "dimension": "Conformance.Incompatible",
-      "mnemonic": "Concept_IsValidMember",
-      "entity_type": "CodableConceptAttribute",
-      "prerequisite": "Concept_IsComplete",
-      "params_schema": [
-        {
-          "name": "system",
-          "description": "Code system mnemonic (e.g. RXNORM)",
-          "type": "Code_System_Identifier"
-        }
-      ],
-      "severity": "standard",
-      "values": {
-        "coding": [
-          {
-            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-            "code": "723",
-            "display": "Amoxicillin"
-          }
-        ]
-      },
-      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+      "stepId": "09-administration-has-outcome",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "ebce347b-242c-5220-bd12-5a2e7a6ea29c",
+      "path": "id",
+      "sam": "DALI_AdministrationHasOutcome",
+      "status": "FAIL",
+      "dimension": "Availability.Missing",
+      "mnemonic": "DALI_AdministrationHasOutcome",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "critical",
+      "values": "ebce347b-242c-5220-bd12-5a2e7a6ea29c",
+      "valuePreview": "ebce347b-242c-5220-bd12-5a2e7a6ea29c"
     },
     {
-      "stepId": "AllergyIntolerance-display",
+      "stepId": "11-label-type",
       "resourceType": "AllergyIntolerance",
       "resourceId": "d2b36ac9-105b-5f91-a3f2-c5a0743cee02",
-      "path": "code",
-      "sam": "Concept_IsConsistent",
+      "path": "type",
+      "sam": "Attr_InList",
       "status": "PASS",
-      "dimension": "Accuracy.InvalidValue",
-      "mnemonic": "Concept_IsConsistent",
-      "entity_type": "CodableConceptAttribute",
-      "prerequisite": "Concept_IsValidMember",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
       "params_schema": [
-        {
-          "name": "system",
-          "description": "Code system mnemonic, passed to the prerequisite Concept_IsValidMember",
-          "type": "Code_System_Identifier"
-        },
         {
           "name": "Parameter_1",
-          "description": "Similarity tolerance percentage (default 90)",
-          "type": "Simple_Text_Parameter"
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
         }
       ],
-      "severity": "standard",
-      "values": {
-        "coding": [
-          {
-            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-            "code": "723",
-            "display": "Amoxicillin"
-          }
-        ]
-      },
-      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+      "severity": "critical",
+      "values": "allergy",
+      "valuePreview": "allergy"
     }
   ],
   "patient": "C06.08",
   "scenario": "C06.08",
   "fhir_id": "5b6c38e9-0822-53c6-961b-5fa76f9961f6",
   "resourcesRead": 12,
-  "profile": "DALI Medication Coding"
+  "profile": "DALI CDR Data Quality"
 }

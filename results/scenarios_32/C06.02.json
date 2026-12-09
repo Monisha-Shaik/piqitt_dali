@@ -1,16 +1,224 @@
 {
   "messageId": null,
   "sendingFacility": null,
-  "piqiIndex": 50.0,
-  "piqiWeightedIndex": 50.0,
-  "numerator": 3,
-  "denominator": 6,
-  "weightedNumerator": 3.0,
-  "weightedDenominator": 6.0,
+  "piqiIndex": 85.71,
+  "piqiWeightedIndex": 85.71,
+  "numerator": 24,
+  "denominator": 28,
+  "weightedNumerator": 24.0,
+  "weightedDenominator": 28.0,
   "criticalFailureCount": 0,
   "details": [
     {
-      "stepId": "Medication-complete",
+      "stepId": "01-allergy-patient",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
+      "path": "patient",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094"
+      },
+      "valuePreview": "{\"reference\": \"Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094\"}"
+    },
+    {
+      "stepId": "01-administration-patient",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "8a04c890-7339-5c5a-8b4c-d461f2d5a576",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094"
+      },
+      "valuePreview": "{\"reference\": \"Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094\"}"
+    },
+    {
+      "stepId": "01-request-patient",
+      "resourceType": "MedicationRequest",
+      "resourceId": "99f3f5c0-bbef-5605-b3bd-a4565c873fee",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094"
+      },
+      "valuePreview": "{\"reference\": \"Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094\"}"
+    },
+    {
+      "stepId": "01-observation-patient",
+      "resourceType": "Observation",
+      "resourceId": "6ea1b2e6-5881-5431-8833-ed6cafe93841",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094"
+      },
+      "valuePreview": "{\"reference\": \"Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094\"}"
+    },
+    {
+      "stepId": "01-observation-patient",
+      "resourceType": "Observation",
+      "resourceId": "86bf0e25-5499-566a-8647-db97378c5058",
+      "path": "subject",
+      "sam": "DALI_RecordsSamePatient",
+      "status": "PASS",
+      "dimension": "Plausibility.SituationallyImplausible",
+      "mnemonic": "DALI_RecordsSamePatient",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094"
+      },
+      "valuePreview": "{\"reference\": \"Patient/a0e70001-79d2-58e3-baef-2ee0c84ce094\"}"
+    },
+    {
+      "stepId": "02-allergen-has-code",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
+      "path": "code",
+      "sam": "Concept_HasCode",
+      "status": "FAIL",
+      "dimension": "Availability.IsPopulated",
+      "mnemonic": "Concept_HasCode",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "display": "Antibiotic (unspecified)"
+          }
+        ]
+      },
+      "valuePreview": "{\"display\": \"Antibiotic (unspecified)\"}"
+    },
+    {
+      "stepId": "02-administered-drug-has-code",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "8a04c890-7339-5c5a-8b4c-d461f2d5a576",
+      "path": "medicationReference->code",
+      "sam": "Concept_HasCode",
+      "status": "PASS",
+      "dimension": "Availability.IsPopulated",
+      "mnemonic": "Concept_HasCode",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule"
+          }
+        ]
+      },
+      "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
+    },
+    {
+      "stepId": "03-allergen-complete",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "FAIL",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "display": "Antibiotic (unspecified)"
+          }
+        ]
+      },
+      "valuePreview": "{\"display\": \"Antibiotic (unspecified)\"}"
+    },
+    {
+      "stepId": "03-allergen-rxnorm-member",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "FAIL",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "display": "Antibiotic (unspecified)"
+          }
+        ]
+      },
+      "valuePreview": "{\"display\": \"Antibiotic (unspecified)\"}"
+    },
+    {
+      "stepId": "03-allergen-name-consistent",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
+      "path": "code",
+      "sam": "Concept_IsValidMember",
+      "status": "FAIL",
+      "dimension": "Conformance.Incompatible",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "display": "Antibiotic (unspecified)"
+          }
+        ]
+      },
+      "valuePreview": "{\"display\": \"Antibiotic (unspecified)\"}"
+    },
+    {
+      "stepId": "03-drug-complete",
       "resourceType": "Medication",
       "resourceId": "2271be95-76b7-5ce5-9bbc-fb0ac317dc20",
       "path": "code",
@@ -34,7 +242,7 @@
       "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
     },
     {
-      "stepId": "Medication-membership",
+      "stepId": "03-drug-rxnorm-member",
       "resourceType": "Medication",
       "resourceId": "2271be95-76b7-5ce5-9bbc-fb0ac317dc20",
       "path": "code",
@@ -64,7 +272,7 @@
       "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
     },
     {
-      "stepId": "Medication-display",
+      "stepId": "03-drug-name-consistent",
       "resourceType": "Medication",
       "resourceId": "2271be95-76b7-5ce5-9bbc-fb0ac317dc20",
       "path": "code",
@@ -99,81 +307,305 @@
       "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
     },
     {
-      "stepId": "AllergyIntolerance-complete",
+      "stepId": "04-label-to-reaction",
       "resourceType": "AllergyIntolerance",
       "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
-      "path": "code",
-      "sam": "Concept_IsComplete",
-      "status": "FAIL",
-      "dimension": "Availability.Complete",
-      "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConceptAttribute",
+      "path": "residual:/reaction_details/*/reaction_documentation_id",
+      "sam": "DALI_LinkResolves",
+      "status": "PASS",
+      "dimension": "Availability.Missing",
+      "mnemonic": "DALI_LinkResolves",
+      "entity_type": "Element",
       "prerequisite": "Attr_IsPopulated",
-      "params_schema": null,
-      "severity": "standard",
-      "values": {
-        "coding": [
-          {
-            "display": "Antibiotic (unspecified)"
-          }
-        ]
-      },
-      "valuePreview": "{\"display\": \"Antibiotic (unspecified)\"}"
-    },
-    {
-      "stepId": "AllergyIntolerance-membership",
-      "resourceType": "AllergyIntolerance",
-      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
-      "path": "code",
-      "sam": "Concept_IsComplete",
-      "status": "FAIL",
-      "dimension": "Availability.Complete",
-      "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConceptAttribute",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": null,
-      "severity": "standard",
-      "values": {
-        "coding": [
-          {
-            "display": "Antibiotic (unspecified)"
-          }
-        ]
-      },
-      "valuePreview": "{\"display\": \"Antibiotic (unspecified)\"}"
-    },
-    {
-      "stepId": "AllergyIntolerance-display",
-      "resourceType": "AllergyIntolerance",
-      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
-      "path": "code",
-      "sam": "Concept_IsValidMember",
-      "status": "FAIL",
-      "dimension": "Conformance.Incompatible",
-      "mnemonic": "Concept_IsValidMember",
-      "entity_type": "CodableConceptAttribute",
-      "prerequisite": "Concept_IsComplete",
       "params_schema": [
         {
-          "name": "system",
-          "description": "Code system mnemonic (e.g. RXNORM)",
-          "type": "Code_System_Identifier"
+          "name": "type",
+          "description": "Expected FHIR resource type of the linked record",
+          "type": "Simple_Text_Parameter"
         }
       ],
       "severity": "standard",
       "values": {
-        "coding": [
-          {
-            "display": "Antibiotic (unspecified)"
-          }
-        ]
+        "reference": "Observation/86bf0e25-5499-566a-8647-db97378c5058"
       },
-      "valuePreview": "{\"display\": \"Antibiotic (unspecified)\"}"
+      "valuePreview": "{\"reference\": \"Observation/86bf0e25-5499-566a-8647-db97378c5058\"}"
+    },
+    {
+      "stepId": "04-outcome-to-administration",
+      "resourceType": "Observation",
+      "resourceId": "6ea1b2e6-5881-5431-8833-ed6cafe93841",
+      "path": "residual:/administration_documentation_id",
+      "sam": "DALI_LinkResolves",
+      "status": "PASS",
+      "dimension": "Availability.Missing",
+      "mnemonic": "DALI_LinkResolves",
+      "entity_type": "Element",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "type",
+          "description": "Expected FHIR resource type of the linked record",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
+      "severity": "standard",
+      "values": {
+        "reference": "MedicationAdministration/8a04c890-7339-5c5a-8b4c-d461f2d5a576"
+      },
+      "valuePreview": "{\"reference\": \"MedicationAdministration/8a04c890-7339-5c5a-8b4c-d461f2d5a576\"}"
+    },
+    {
+      "stepId": "05-clinical-status",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
+      "path": "clinicalStatus.coding.code",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "critical",
+      "values": "active",
+      "valuePreview": "active"
+    },
+    {
+      "stepId": "06-reaction-time-format",
+      "resourceType": "Observation",
+      "resourceId": "86bf0e25-5499-566a-8647-db97378c5058",
+      "path": "effectivePeriod.start",
+      "sam": "Attr_IsTimestamp",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsTimestamp",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "critical",
+      "values": "2024-07-10T09:35:00-04:00",
+      "valuePreview": "2024-07-10T09:35:00-04:00"
+    },
+    {
+      "stepId": "06-reaction-time-past",
+      "resourceType": "Observation",
+      "resourceId": "86bf0e25-5499-566a-8647-db97378c5058",
+      "path": "effectivePeriod.start",
+      "sam": "Attr_IsPastDate",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsPastDate",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": "2024-07-10T09:35:00-04:00",
+      "valuePreview": "2024-07-10T09:35:00-04:00"
+    },
+    {
+      "stepId": "07-administration-completed",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "8a04c890-7339-5c5a-8b4c-d461f2d5a576",
+      "path": "status",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "standard",
+      "values": "completed",
+      "valuePreview": "completed"
+    },
+    {
+      "stepId": "08-administration-time-format",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "8a04c890-7339-5c5a-8b4c-d461f2d5a576",
+      "path": "effectiveDateTime",
+      "sam": "Attr_IsTimestamp",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsTimestamp",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "critical",
+      "values": "2024-07-10T09:20:00-04:00",
+      "valuePreview": "2024-07-10T09:20:00-04:00"
+    },
+    {
+      "stepId": "08-administration-time-past",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "8a04c890-7339-5c5a-8b4c-d461f2d5a576",
+      "path": "effectiveDateTime",
+      "sam": "Attr_IsPastDate",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_IsPastDate",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": "2024-07-10T09:20:00-04:00",
+      "valuePreview": "2024-07-10T09:20:00-04:00"
+    },
+    {
+      "stepId": "09-administration-has-outcome",
+      "resourceType": "MedicationAdministration",
+      "resourceId": "8a04c890-7339-5c5a-8b4c-d461f2d5a576",
+      "path": "id",
+      "sam": "DALI_AdministrationHasOutcome",
+      "status": "PASS",
+      "dimension": "Availability.Missing",
+      "mnemonic": "DALI_AdministrationHasOutcome",
+      "entity_type": "Element",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "critical",
+      "values": "8a04c890-7339-5c5a-8b4c-d461f2d5a576",
+      "valuePreview": "8a04c890-7339-5c5a-8b4c-d461f2d5a576"
+    },
+    {
+      "stepId": "09-outcome-value",
+      "resourceType": "Observation",
+      "resourceId": "6ea1b2e6-5881-5431-8833-ed6cafe93841",
+      "path": "valueCodeableConcept.coding.code",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "standard",
+      "values": "allergic_reaction",
+      "valuePreview": "allergic_reaction"
+    },
+    {
+      "stepId": "10-period-complete",
+      "resourceType": "Observation",
+      "resourceId": "6ea1b2e6-5881-5431-8833-ed6cafe93841",
+      "path": "range:effectivePeriod",
+      "sam": "RangeValue_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.IsComplete",
+      "mnemonic": "RangeValue_IsComplete",
+      "entity_type": "RangeValue",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "lowValue": "2024-07-10T09:20:00-04:00",
+        "highValue": "2024-07-11T09:20:00-04:00",
+        "text": "2024-07-10T09:20:00-04:00 to 2024-07-11T09:20:00-04:00"
+      },
+      "valuePreview": "2024-07-10T09:20:00-04:00 - 2024-07-11T09:20:00-04:00"
+    },
+    {
+      "stepId": "10-period-valid",
+      "resourceType": "Observation",
+      "resourceId": "6ea1b2e6-5881-5431-8833-ed6cafe93841",
+      "path": "range:effectivePeriod",
+      "sam": "RangeValue_IsValid",
+      "status": "PASS",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "RangeValue_IsValid",
+      "entity_type": "RangeValue",
+      "prerequisite": "RangeValue_IsComplete",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "lowValue": "2024-07-10T09:20:00-04:00",
+        "highValue": "2024-07-11T09:20:00-04:00",
+        "text": "2024-07-10T09:20:00-04:00 to 2024-07-11T09:20:00-04:00"
+      },
+      "valuePreview": "2024-07-10T09:20:00-04:00 - 2024-07-11T09:20:00-04:00"
+    },
+    {
+      "stepId": "10-outcome-after-administration",
+      "resourceType": "Observation",
+      "resourceId": "6ea1b2e6-5881-5431-8833-ed6cafe93841",
+      "path": "residual:/administration_documentation_id",
+      "sam": "DALI_OutcomeAfterAdministration",
+      "status": "PASS",
+      "dimension": "Plausibility.TemporallyImplausible",
+      "mnemonic": "DALI_OutcomeAfterAdministration",
+      "entity_type": "Element",
+      "prerequisite": "DALI_LinkResolves",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "reference": "MedicationAdministration/8a04c890-7339-5c5a-8b4c-d461f2d5a576"
+      },
+      "valuePreview": "{\"reference\": \"MedicationAdministration/8a04c890-7339-5c5a-8b4c-d461f2d5a576\"}"
+    },
+    {
+      "stepId": "11-label-type",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
+      "path": "type",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "critical",
+      "values": "allergy",
+      "valuePreview": "allergy"
+    },
+    {
+      "stepId": "11-reaction-classification",
+      "resourceType": "Observation",
+      "resourceId": "86bf0e25-5499-566a-8647-db97378c5058",
+      "path": "residual:/classification",
+      "sam": "Attr_InList",
+      "status": "PASS",
+      "dimension": "Accuracy.ValidValue",
+      "mnemonic": "Attr_InList",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "severity": "critical",
+      "values": "allergic_reaction",
+      "valuePreview": "allergic_reaction"
     }
   ],
   "patient": "C06.02",
   "scenario": "C06.02",
   "fhir_id": "a0e70001-79d2-58e3-baef-2ee0c84ce094",
   "resourcesRead": 14,
-  "profile": "DALI Medication Coding"
+  "profile": "DALI CDR Data Quality"
 }
