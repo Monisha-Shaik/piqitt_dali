@@ -335,6 +335,84 @@
           "name": "PIQI Alliance"
         }
       ]
+    },
+    {
+      "mnemonic": "DALI_RecordsSamePatient",
+      "name": "Records belong to the same patient",
+      "successAlias": "Same patient",
+      "failureAlias": "Different patients",
+      "description": "Determines if the record's patient reference points to the single Patient in the message.",
+      "inputType": "Element",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "",
+      "HDQTDimensionMnemonic": "Plausibility.SituationallyImplausible",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "Monisha Shaik (PIQITT DALI)"
+        }
+      ]
+    },
+    {
+      "mnemonic": "DALI_LinkResolves",
+      "name": "Record link resolves",
+      "successAlias": "Link resolves",
+      "failureAlias": "Link does not resolve",
+      "description": "Determines if a record link points to a record in the message, of the expected type.",
+      "inputType": "Element",
+      "parameters": [
+        {
+          "name": "type",
+          "description": "Expected FHIR resource type of the linked record",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Availability.Missing",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "Monisha Shaik (PIQITT DALI)"
+        }
+      ]
+    },
+    {
+      "mnemonic": "DALI_AdministrationHasOutcome",
+      "name": "Administration has a documented outcome",
+      "successAlias": "Has outcome",
+      "failureAlias": "No outcome",
+      "description": "Determines if a completed medication administration has an exposure-outcome record linked to it, so a missing outcome is not read as no reaction.",
+      "inputType": "Element",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "",
+      "HDQTDimensionMnemonic": "Availability.Missing",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "Monisha Shaik (PIQITT DALI)"
+        }
+      ]
+    },
+    {
+      "mnemonic": "DALI_OutcomeAfterAdministration",
+      "name": "Outcome period follows the administration",
+      "successAlias": "Plausible timing",
+      "failureAlias": "Implausible timing",
+      "description": "Determines if an exposure outcome's observation period starts at or after its linked administration.",
+      "inputType": "Element",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "DALI_LinkResolves",
+      "HDQTDimensionMnemonic": "Plausibility.TemporallyImplausible",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "Monisha Shaik (PIQITT DALI)"
+        }
+      ]
     }
   ]
 }

@@ -653,6 +653,80 @@ class SAM:
         return "SKIP"
 
 
+# --- DALI SAMs (cross-record) ------------------------------------------------
+# These SAMs compare two or more records, so they receive the evaluator (ctx),
+# which holds the whole patient bundle (DALI addition 3).
+OUTCOME_CODE = "documented-exposure-outcome"
+
+
+def _ref_str(ref: Any) -> Optional[str]:
+    if isinstance(ref, dict):
+        ref = ref.get("reference")
+    return ref if isinstance(ref, str) and ref else None
+
+
+def _when(value: Any) -> Optional[datetime]:
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+class DALI:
+    @staticmethod
+    def RecordsSamePatient(value: Any, res=None, ctx=None, **kwargs) -> str:
+        """The record's patient reference points to the bundle's one Patient."""
+        patients = [k for k in ctx.bundle_index if k.startswith("Patient/")]
+        ref = _ref_str(value)
+        if ref is None:
+            return "FAIL"
+        if len(patients) != 1:
+            return "FAIL"  # records for more than one patient in one message
+        target = ctx.resolve(ref)
+        return "PASS" if target is not None and target.get("resourceType") == "Patient" else "FAIL"
+
+    @staticmethod
+    def LinkResolves(value: Any, res=None, ctx=None, type: str = None, **kwargs) -> str:
+        """The link points to a record that exists in the bundle (of the expected type)."""
+        if _ref_str(value) is None:
+            return "FAIL"
+        target = ctx.resolve(value)
+        if target is None:
+            return "FAIL"
+        if type and target.get("resourceType") != type:
+            return "FAIL"
+        return "PASS"
+
+    @staticmethod
+    def AdministrationHasOutcome(value: Any, res=None, ctx=None, **kwargs) -> str:
+        """A completed administration has an exposure-outcome record linked to it."""
+        if not res or res.get("resourceType") != "MedicationAdministration":
+            return "SKIP"
+        me = f"MedicationAdministration/{res.get('id')}"
+        for key, rec in ctx.bundle_index.items():
+            if rec.get("resourceType") != "Observation":
+                continue
+            codes = _deep_get(rec, "code.coding.code")
+            if OUTCOME_CODE not in codes:
+                continue
+            if any(_ref_str(v) == me for v in _residual_get(rec, "/administration_documentation_id")):
+                return "PASS"
+        return "FAIL"
+
+    @staticmethod
+    def OutcomeAfterAdministration(value: Any, res=None, ctx=None, **kwargs) -> str:
+        """The outcome's observation period starts at or after its linked administration."""
+        admin = ctx.resolve(value)
+        starts = _deep_get(res or {}, "effectivePeriod.start")
+        start = _when(starts[0]) if starts else None
+        given = _when(admin.get("effectiveDateTime")) if admin else None
+        if start is None or given is None:
+            return "SKIP"
+        if (start.tzinfo is None) != (given.tzinfo is None):
+            return "SKIP"
+        return "PASS" if start >= given else "FAIL"
+
+
 class PIQIEvaluator:
     def __init__(
         self,
@@ -672,7 +746,10 @@ class PIQIEvaluator:
         }
         self.rxnorm = RxNormTerminology(rxnorm_cache) if rxnorm_cache else None
         # DALI addition 3: SAMs listed here also receive the whole bundle (ctx)
-        self.context_sams: Set[str] = set()
+        self.context_sams: Set[str] = {
+            "DALI_RecordsSamePatient", "DALI_LinkResolves",
+            "DALI_AdministrationHasOutcome", "DALI_OutcomeAfterAdministration",
+        }
         self.sam_dispatch: Dict[str, Callable[..., str]] = {
             "Attr_IsPopulated": SAM.Attr_IsPopulated,
             "Attr_IsNumeric": SAM.Attr_IsNumeric,
@@ -693,6 +770,10 @@ class PIQIEvaluator:
                 value, rxnorm=self.rxnorm, **p
             ),
             "Attr_IsPastDate": SAM.Attr_IsPastDate,
+            "DALI_RecordsSamePatient": DALI.RecordsSamePatient,
+            "DALI_LinkResolves": DALI.LinkResolves,
+            "DALI_AdministrationHasOutcome": DALI.AdministrationHasOutcome,
+            "DALI_OutcomeAfterAdministration": DALI.OutcomeAfterAdministration,
             "ObservationValue_IsNumeric": SAM.ObservationValue_IsNumeric,
             "RangeValue_IsComplete": SAM.RangeValue_IsComplete,
             "RangeValue_IsValid": SAM.RangeValue_IsValid,
