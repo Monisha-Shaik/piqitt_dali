@@ -1,0 +1,378 @@
+{
+  "profile": {
+    "name": "DALI CDR Data Quality",
+    "version": "1.0.0",
+    "purpose": "PIQI checks that the data read by the two DALI drug allergy CDS rules (CDR 1, CDR 2) is fit for use. Step ids start with the quality check number (01-11).",
+    "valueSets": {
+      "AllergyClinicalStatus": [
+        "active",
+        "inactive",
+        "resolved"
+      ],
+      "AdministrationGiven": [
+        "completed"
+      ],
+      "ExposureOutcome": [
+        "no_reaction",
+        "allergic_reaction",
+        "nonallergic_reaction"
+      ],
+      "AllergyType": [
+        "allergy",
+        "intolerance"
+      ],
+      "ReactionClassification": [
+        "allergic_reaction",
+        "nonallergic_reaction"
+      ]
+    },
+    "steps": [
+      {
+        "id": "01-allergy-patient",
+        "resource": "AllergyIntolerance",
+        "path": "patient",
+        "sam": "DALI_RecordsSamePatient",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "01-administration-patient",
+        "resource": "MedicationAdministration",
+        "path": "subject",
+        "sam": "DALI_RecordsSamePatient",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "01-request-patient",
+        "resource": "MedicationRequest",
+        "path": "subject",
+        "sam": "DALI_RecordsSamePatient",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "01-observation-patient",
+        "resource": "Observation",
+        "path": "subject",
+        "sam": "DALI_RecordsSamePatient",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "02-allergen-has-code",
+        "resource": "AllergyIntolerance",
+        "path": "code",
+        "sam": "Concept_HasCode",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "02-administered-drug-has-code",
+        "resource": "MedicationAdministration",
+        "path": "medicationReference->code",
+        "sam": "Concept_HasCode",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "03-allergen-complete",
+        "resource": "AllergyIntolerance",
+        "path": "code",
+        "sam": "Concept_IsComplete",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "03-allergen-rxnorm-member",
+        "resource": "AllergyIntolerance",
+        "path": "code",
+        "sam": "Concept_IsValidMember",
+        "params": {
+          "system": "RXNORM"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "03-allergen-name-consistent",
+        "resource": "AllergyIntolerance",
+        "path": "code",
+        "sam": "Concept_IsConsistent",
+        "params": {
+          "system": "RXNORM"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "03-drug-complete",
+        "resource": "Medication",
+        "path": "code",
+        "sam": "Concept_IsComplete",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "03-drug-rxnorm-member",
+        "resource": "Medication",
+        "path": "code",
+        "sam": "Concept_IsValidMember",
+        "params": {
+          "system": "RXNORM"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "03-drug-name-consistent",
+        "resource": "Medication",
+        "path": "code",
+        "sam": "Concept_IsConsistent",
+        "params": {
+          "system": "RXNORM"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "04-label-to-reaction",
+        "resource": "AllergyIntolerance",
+        "path": "residual:/reaction_details/*/reaction_documentation_id",
+        "sam": "DALI_LinkResolves",
+        "params": {
+          "type": "Observation"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "04-outcome-to-administration",
+        "resource": "Observation",
+        "path": "residual:/administration_documentation_id",
+        "sam": "DALI_LinkResolves",
+        "params": {
+          "type": "MedicationAdministration"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false,
+        "where": {
+          "path": "code.coding.code",
+          "in": [
+            "documented-exposure-outcome"
+          ]
+        }
+      },
+      {
+        "id": "05-clinical-status",
+        "resource": "AllergyIntolerance",
+        "path": "clinicalStatus.coding.code",
+        "sam": "Attr_InList",
+        "params": {
+          "Parameter_1": "AllergyClinicalStatus"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": true
+      },
+      {
+        "id": "06-reaction-time-format",
+        "resource": "Observation",
+        "path": "effectivePeriod.start",
+        "sam": "Attr_IsTimestamp",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": true,
+        "where": {
+          "path": "code.coding.code",
+          "in": [
+            "documented-reaction"
+          ]
+        }
+      },
+      {
+        "id": "06-reaction-time-past",
+        "resource": "Observation",
+        "path": "effectivePeriod.start",
+        "sam": "Attr_IsPastDate",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false,
+        "where": {
+          "path": "code.coding.code",
+          "in": [
+            "documented-reaction"
+          ]
+        }
+      },
+      {
+        "id": "07-administration-completed",
+        "resource": "MedicationAdministration",
+        "path": "status",
+        "sam": "Attr_InList",
+        "params": {
+          "Parameter_1": "AdministrationGiven"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "08-administration-time-format",
+        "resource": "MedicationAdministration",
+        "path": "effectiveDateTime",
+        "sam": "Attr_IsTimestamp",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": true
+      },
+      {
+        "id": "08-administration-time-past",
+        "resource": "MedicationAdministration",
+        "path": "effectiveDateTime",
+        "sam": "Attr_IsPastDate",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "id": "09-administration-has-outcome",
+        "resource": "MedicationAdministration",
+        "path": "id",
+        "sam": "DALI_AdministrationHasOutcome",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": true,
+        "where": {
+          "path": "status",
+          "in": [
+            "completed"
+          ]
+        }
+      },
+      {
+        "id": "09-outcome-value",
+        "resource": "Observation",
+        "path": "valueCodeableConcept.coding.code",
+        "sam": "Attr_InList",
+        "params": {
+          "Parameter_1": "ExposureOutcome"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false,
+        "where": {
+          "path": "code.coding.code",
+          "in": [
+            "documented-exposure-outcome"
+          ]
+        }
+      },
+      {
+        "id": "10-period-complete",
+        "resource": "Observation",
+        "path": "range:effectivePeriod",
+        "sam": "RangeValue_IsComplete",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false,
+        "where": {
+          "path": "code.coding.code",
+          "in": [
+            "documented-exposure-outcome"
+          ]
+        }
+      },
+      {
+        "id": "10-period-valid",
+        "resource": "Observation",
+        "path": "range:effectivePeriod",
+        "sam": "RangeValue_IsValid",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false,
+        "where": {
+          "path": "code.coding.code",
+          "in": [
+            "documented-exposure-outcome"
+          ]
+        }
+      },
+      {
+        "id": "10-outcome-after-administration",
+        "resource": "Observation",
+        "path": "residual:/administration_documentation_id",
+        "sam": "DALI_OutcomeAfterAdministration",
+        "params": {},
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": false,
+        "where": {
+          "path": "code.coding.code",
+          "in": [
+            "documented-exposure-outcome"
+          ]
+        }
+      },
+      {
+        "id": "11-label-type",
+        "resource": "AllergyIntolerance",
+        "path": "type",
+        "sam": "Attr_InList",
+        "params": {
+          "Parameter_1": "AllergyType"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": true
+      },
+      {
+        "id": "11-reaction-classification",
+        "resource": "Observation",
+        "path": "residual:/classification",
+        "sam": "Attr_InList",
+        "params": {
+          "Parameter_1": "ReactionClassification"
+        },
+        "effect": "Scoring",
+        "weight": 1,
+        "critical": true,
+        "where": {
+          "path": "code.coding.code",
+          "in": [
+            "documented-reaction"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -739,6 +739,7 @@ class PIQIEvaluator:
     ):
         self.sam_defs: Dict[str, SamSpec] = self._load_sam_library(sam_library_path)
         self.plausibility_cfg = plausibility_cfg or {}
+        self.enumerated_value_sets: Dict[str, List[Any]] = {}
         self.profiles: Dict[str, List[StepSpec]] = self._load_profiles(profile_paths)
         self.value_sets: Dict[str, Set[str]] = {
             "LOINC": loinc_codes or set(),
@@ -806,6 +807,8 @@ class PIQIEvaluator:
         for p in paths:
             y = json.loads(Path(p).read_text(encoding="utf-8"))
             name = y["profile"]["name"]
+            # Enumerated value sets used by Attr_InList (Parameter_1 = set mnemonic)
+            self.enumerated_value_sets.update(y["profile"].get("valueSets", {}))
             steps: List[StepSpec] = []
             for s in y["profile"]["steps"]:
                 steps.append(
@@ -994,6 +997,9 @@ class PIQIEvaluator:
         fn = self.sam_dispatch.get(mnemonic)
         if not fn:
             return "SKIP"
+        if mnemonic == "Attr_InList":
+            params = dict(params or {})
+            params.setdefault("enumerated_value_sets", self.enumerated_value_sets)
         if mnemonic in self.context_sams:  # DALI addition 3: cross-record SAMs
             return fn(value, res=res, ctx=self, **params)
         if mnemonic in {"Observation_UnitAllowed", "Observation_ValueWithinRange"}:
