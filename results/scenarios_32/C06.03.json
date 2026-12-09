@@ -1,0 +1,143 @@
+{
+  "messageId": null,
+  "sendingFacility": null,
+  "piqiIndex": 50.0,
+  "piqiWeightedIndex": 50.0,
+  "numerator": 3,
+  "denominator": 6,
+  "weightedNumerator": 3.0,
+  "weightedDenominator": 6.0,
+  "criticalFailureCount": 0,
+  "details": [
+    {
+      "stepId": "Medication-complete",
+      "resourceType": "Medication",
+      "resourceId": "cdb1f28c-f690-5b30-b344-241e15244bd0",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule"
+          }
+        ]
+      },
+      "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
+    },
+    {
+      "stepId": "Medication-membership",
+      "resourceType": "Medication",
+      "resourceId": "cdb1f28c-f690-5b30-b344-241e15244bd0",
+      "path": "code",
+      "sam": "Concept_IsValidMember",
+      "status": "PASS",
+      "dimension": "Conformity.InvalidMember",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": {
+        "system": [
+          "LOINC",
+          "CPT"
+        ]
+      },
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule"
+          }
+        ]
+      },
+      "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
+    },
+    {
+      "stepId": "Medication-display",
+      "resourceType": "Medication",
+      "resourceId": "cdb1f28c-f690-5b30-b344-241e15244bd0",
+      "path": "code",
+      "sam": "DALI_RxNormDisplayMatches",
+      "status": "PASS",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "DALI_RxNormDisplayMatches",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule"
+          }
+        ]
+      },
+      "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
+    },
+    {
+      "stepId": "AllergyIntolerance-complete",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "59863c6c-7110-53db-98c0-138dc32e7c65",
+      "path": "code",
+      "sam": "Attr_IsPopulated",
+      "status": "FAIL",
+      "dimension": "Availability.Unpopulated",
+      "mnemonic": "Attr_IsPopulated",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": null,
+      "valuePreview": null
+    },
+    {
+      "stepId": "AllergyIntolerance-membership",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "59863c6c-7110-53db-98c0-138dc32e7c65",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "FAIL",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": null,
+      "valuePreview": null
+    },
+    {
+      "stepId": "AllergyIntolerance-display",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "59863c6c-7110-53db-98c0-138dc32e7c65",
+      "path": "code",
+      "sam": "Attr_IsPopulated",
+      "status": "FAIL",
+      "dimension": "Availability.Unpopulated",
+      "mnemonic": "Attr_IsPopulated",
+      "entity_type": "SimpleAttribute",
+      "prerequisite": null,
+      "params_schema": null,
+      "severity": "standard",
+      "values": null,
+      "valuePreview": null
+    }
+  ],
+  "patient": "C06.03",
+  "scenario": "C06.03",
+  "fhir_id": "0ba0622b-2341-55f5-b6f8-96a549f48c38",
+  "resourcesRead": 14,
+  "profile": "DALI Medication Coding"
+}

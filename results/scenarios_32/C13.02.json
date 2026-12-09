@@ -1,0 +1,95 @@
+{
+  "messageId": null,
+  "sendingFacility": null,
+  "piqiIndex": 50.0,
+  "piqiWeightedIndex": 50.0,
+  "numerator": 1,
+  "denominator": 2,
+  "weightedNumerator": 1.0,
+  "weightedDenominator": 2.0,
+  "criticalFailureCount": 0,
+  "details": [
+    {
+      "stepId": "Medication-complete",
+      "resourceType": "Medication",
+      "resourceId": "830e290b-2441-52b4-a37a-66119ceeb988",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "313782",
+            "display": "acetaminophen 325 MG Oral Tablet"
+          }
+        ]
+      },
+      "valuePreview": "313782|http://www.nlm.nih.gov/research/umls/rxnorm (acetaminophen 325 MG Oral Tablet)"
+    },
+    {
+      "stepId": "Medication-membership",
+      "resourceType": "Medication",
+      "resourceId": "830e290b-2441-52b4-a37a-66119ceeb988",
+      "path": "code",
+      "sam": "Concept_IsValidMember",
+      "status": "FAIL",
+      "dimension": "Conformity.InvalidMember",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": {
+        "system": [
+          "LOINC",
+          "CPT"
+        ]
+      },
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "313782",
+            "display": "acetaminophen 325 MG Oral Tablet"
+          }
+        ]
+      },
+      "valuePreview": "313782|http://www.nlm.nih.gov/research/umls/rxnorm (acetaminophen 325 MG Oral Tablet)"
+    },
+    {
+      "stepId": "Medication-display",
+      "resourceType": "Medication",
+      "resourceId": "830e290b-2441-52b4-a37a-66119ceeb988",
+      "path": "code",
+      "sam": "DALI_RxNormDisplayMatches",
+      "status": "SKIP",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "DALI_RxNormDisplayMatches",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "313782",
+            "display": "acetaminophen 325 MG Oral Tablet"
+          }
+        ]
+      },
+      "valuePreview": "313782|http://www.nlm.nih.gov/research/umls/rxnorm (acetaminophen 325 MG Oral Tablet)"
+    }
+  ],
+  "patient": "C13.02",
+  "scenario": "C13.02",
+  "fhir_id": "89bc0f34-cc3f-5300-88a8-143a3881fb18",
+  "resourcesRead": 11,
+  "profile": "DALI Medication Coding"
+}

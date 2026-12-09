@@ -53,6 +53,10 @@ class StepSpec:
     weight: float = 1.0
     critical: bool = False
     condition: Optional[Dict[str, Any]] = None
+    # DALI addition 2: run the step only on resources whose field at
+    # where["path"] has one of the values in where["in"],
+    # e.g. {"path": "code.coding.code", "in": ["documented-reaction"]}
+    where: Optional[Dict[str, Any]] = None
 
 
 def _deep_get(obj: Any, path: str) -> List[Any]:
@@ -81,6 +85,39 @@ def _deep_get(obj: Any, path: str) -> List[Any]:
                             nxt.append(val)
         current = nxt
     return current
+
+
+# --- DALI addition 1: MediLacra residual-extension reader -------------------
+# MediLacra keeps some source fields (record links, reaction classification,
+# product code) in the ClinicalSourceResidual extension instead of standard
+# FHIR elements. A profile step reads them with a path such as
+#   "residual:/classification"
+#   "residual:/reaction_details/*/reaction_documentation_id"   (* = any index)
+# Present fields return their typed value; null or absent fields return None.
+RESIDUAL_URL_SUFFIX = "ClinicalSourceResidual"
+
+
+def _residual_fields(resource: Dict[str, Any]):
+    """Yield (path, state, typed_value) for each residual field on a resource."""
+    for ext in resource.get("extension") or []:
+        if not str(ext.get("url", "")).endswith(RESIDUAL_URL_SUFFIX):
+            continue
+        for field in ext.get("extension") or []:
+            parts = {sub.get("url"): sub for sub in field.get("extension") or []}
+            path = (parts.get("path") or {}).get("valueString")
+            state = (parts.get("state") or {}).get("valueString")
+            typed = parts.get("typed") or {}
+            value = next((v for k, v in typed.items() if k.startswith("value")), None)
+            yield path, state, value
+
+
+def _residual_get(resource: Dict[str, Any], pattern: str) -> List[Any]:
+    """Values of residual fields whose path matches pattern (* matches one segment)."""
+    rx = re.compile("^" + "/".join(
+        "[^/]+" if seg == "*" else re.escape(seg) for seg in pattern.split("/")) + "$")
+    return [value if state == "present" else None
+            for path, state, value in _residual_fields(resource)
+            if path and rx.match(path)]
 
 
 def _safe_float(s: Any) -> Optional[float]:
@@ -519,6 +556,25 @@ class SAM:
         return "PASS" if (low is not None and high is not None) else "FAIL"
 
     @staticmethod
+    def RangeValue_IsValid(value: Any, **kwargs) -> str:
+        """Low value is not greater than high value (numbers, or ISO date-times for a Period)."""
+        if not isinstance(value, dict):
+            return "SKIP"
+        low = value.get("low") or value.get("lowValue")
+        high = value.get("high") or value.get("highValue")
+        if low is None or high is None:
+            return "SKIP"
+        lo_n, hi_n = _safe_float(low), _safe_float(high)
+        if lo_n is not None and hi_n is not None:
+            return "PASS" if lo_n <= hi_n else "FAIL"
+        try:
+            lo_t = datetime.fromisoformat(str(low).replace("Z", "+00:00"))
+            hi_t = datetime.fromisoformat(str(high).replace("Z", "+00:00"))
+            return "PASS" if lo_t <= hi_t else "FAIL"
+        except (ValueError, TypeError):
+            return "FAIL"
+
+    @staticmethod
     def LabResult_ValueIsPlausible(obs: Dict[str, Any], **kwargs) -> str:
         code = obs.get("code") or {}
         codings = code.get("coding") or []
@@ -604,6 +660,8 @@ class PIQIEvaluator:
                 "5640", "723", "308191", "310965"
             },  # Verified DALI prototype subset, not all of RxNorm.
         }
+        # DALI addition 3: SAMs listed here also receive the whole bundle (ctx)
+        self.context_sams: Set[str] = set()
         self.sam_dispatch: Dict[str, Callable[..., str]] = {
             "Attr_IsPopulated": SAM.Attr_IsPopulated,
             "Attr_IsNumeric": SAM.Attr_IsNumeric,
@@ -623,6 +681,7 @@ class PIQIEvaluator:
             ),
             "ObservationValue_IsNumeric": SAM.ObservationValue_IsNumeric,
             "RangeValue_IsComplete": SAM.RangeValue_IsComplete,
+            "RangeValue_IsValid": SAM.RangeValue_IsValid,
             "LabResult_ValueIsPlausible": SAM.LabResult_ValueIsPlausible,
             "Observation_UnitAllowed": lambda value, **p: SAM.Observation_UnitAllowed(
                 value, **p
@@ -664,6 +723,7 @@ class PIQIEvaluator:
                         weight=float(s.get("weight", 1.0)),
                         critical=bool(s.get("critical", False)),
                         condition=s.get("condition"),
+                        where=s.get("where"),
                     )
                 )
             profs[name] = steps
@@ -676,6 +736,13 @@ class PIQIEvaluator:
         for e in entries:
             r = e.get("resource") or {}
             by_type.setdefault(r.get("resourceType", "Unknown"), []).append(r)
+
+        # DALI addition 3: index every record in the bundle so references can be
+        # followed and cross-record SAMs can see the whole patient.
+        self.bundle_index = {
+            f"{e['resource'].get('resourceType')}/{e['resource'].get('id')}": e["resource"]
+            for e in entries if e.get("resource")
+        }
 
         message_header = (by_type.get("MessageHeader") or [{}])[0]
         sending = (message_header.get("source") or {}).get("name")
@@ -694,6 +761,8 @@ class PIQIEvaluator:
                 continue
 
             for res in resources:
+                if step.where and not self._matches_where(res, step.where):
+                    continue  # DALI addition 2: resource filter
                 if step.condition:
                     cond_sam = step.condition.get("sam")
                     cond_params = step.condition.get("params", {})
@@ -781,7 +850,35 @@ class PIQIEvaluator:
             "valuePreview": _value_preview(value),
         }
 
+    def resolve(self, ref: Any) -> Optional[Dict[str, Any]]:
+        """DALI addition 3: the record a reference points to, or None if it is not in the bundle."""
+        if isinstance(ref, dict):
+            ref = ref.get("reference")
+        if not isinstance(ref, str):
+            return None
+        return getattr(self, "bundle_index", {}).get(ref.split("/_history")[0].split("://")[-1].split("/fhir/")[-1])
+
+    def _matches_where(self, resource: Dict[str, Any], where: Dict[str, Any]) -> bool:
+        """DALI addition 2: True if the resource's field has one of the listed values."""
+        found = self._extract_value(resource, where["path"])
+        return any(v in where["in"] for v in found)
+
     def _extract_value(self, resource: Dict[str, Any], path: str) -> List[Any]:
+        if path.startswith("range:"):  # DALI addition 4: a FHIR Period read as a PIQI RangeValue
+            return [
+                {"lowValue": p.get("start"), "highValue": p.get("end"),
+                 "text": f"{p.get('start')} to {p.get('end')}"} if isinstance(p, dict) else None
+                for p in (self._extract_value(resource, path[len("range:"):]) or [None])
+            ]
+        if "->" in path:  # DALI addition 3: follow a reference, then keep reading
+            first, rest = path.split("->", 1)
+            out: List[Any] = []
+            for ref in self._extract_value(resource, first):
+                target = self.resolve(ref)
+                out.extend(self._extract_value(target, rest) if target else [None])
+            return out
+        if path.startswith("residual:"):  # DALI addition 1
+            return _residual_get(resource, path[len("residual:"):])
         if resource.get("resourceType") == "Observation" and path == "value[x]":
             out = []
             for k in [
@@ -801,6 +898,8 @@ class PIQIEvaluator:
         fn = self.sam_dispatch.get(mnemonic)
         if not fn:
             return "SKIP"
+        if mnemonic in self.context_sams:  # DALI addition 3: cross-record SAMs
+            return fn(value, res=res, ctx=self, **params)
         if mnemonic in {"Observation_UnitAllowed", "Observation_ValueWithinRange"}:
             params = dict(params or {})
             params.setdefault("plausibility_cfg", self.plausibility_cfg)

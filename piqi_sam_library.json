@@ -125,6 +125,13 @@
       "dimension": "Accuracy.InvalidValue",
       "entity_type": "CodableConcept",
       "prerequisite": "Attr_IsPopulated"
+    },
+    {
+      "mnemonic": "RangeValue_IsValid",
+      "dimension": "Accuracy.InvalidValue",
+      "entity_type": "RangeValue",
+      "severity": "standard",
+      "prerequisite": "RangeValue_IsComplete"
     }
   ]
 }
