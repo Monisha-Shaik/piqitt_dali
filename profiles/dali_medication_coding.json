@@ -28,8 +28,10 @@
         "id": "Medication-display",
         "resource": "Medication",
         "path": "code",
-        "sam": "DALI_RxNormDisplayMatches",
-        "params": {},
+        "sam": "Concept_IsConsistent",
+        "params": {
+          "system": "RXNORM"
+        },
         "effect": "Scoring",
         "weight": 1,
         "critical": false
@@ -60,8 +62,10 @@
         "id": "AllergyIntolerance-display",
         "resource": "AllergyIntolerance",
         "path": "code",
-        "sam": "DALI_RxNormDisplayMatches",
-        "params": {},
+        "sam": "Concept_IsConsistent",
+        "params": {
+          "system": "RXNORM"
+        },
         "effect": "Scoring",
         "weight": 1,
         "critical": false

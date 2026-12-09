@@ -1,137 +1,340 @@
 {
+  "_note": "SAM definitions follow the PIQI Framework SAM Guide v1.1 (PIQI Alliance, May 2025). Dimension mnemonics are copied from the Guide; 'Availablity' is corrected to 'Availability'.",
   "sams": [
     {
       "mnemonic": "Attr_IsPopulated",
-      "dimension": "Availability.Unpopulated",
-      "entity_type": "SimpleAttribute",
-      "severity": "critical"
+      "name": "Attribute is populated",
+      "successAlias": "Is populated",
+      "failureAlias": "Is not populated",
+      "description": "Determines if an attribute has a value.",
+      "inputType": "SimpleAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "",
+      "HDQTDimensionMnemonic": "Availability.Populated",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Attr_IsNumeric",
-      "dimension": "Accuracy.InvalidValue",
-      "entity_type": "SimpleAttribute",
-      "prerequisite": "Attr_IsPopulated"
+      "name": "Attribute is numeric",
+      "successAlias": "Is numeric",
+      "failureAlias": "Is not numeric",
+      "description": "Determines if an attribute is a number.",
+      "inputType": "SimpleAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Accuracy.ValidValue",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Attr_IsDate",
-      "dimension": "Accuracy.InvalidFormat",
-      "entity_type": "SimpleAttribute",
-      "prerequisite": "Attr_IsPopulated"
+      "name": "Attribute is date",
+      "successAlias": "Is a date",
+      "failureAlias": "Is not a date",
+      "description": "Determines if an attribute is a valid date.",
+      "inputType": "SimpleAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Accuracy.ValidValue",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
+    },
+    {
+      "mnemonic": "Attr_IsPastDate",
+      "name": "Attribute is past date",
+      "successAlias": "Is a past date",
+      "failureAlias": "Is not a past date",
+      "description": "Determines if a date or date-time attribute is in the past.",
+      "inputType": "SimpleAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Accuracy.ValidValue",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Attr_IsTime",
-      "dimension": "Accuracy.ValidValue",
-      "entity_type": "SimpleAttribute",
-      "prerequisite": "Attr_IsPopulated"
+      "name": "Attribute is time",
+      "successAlias": "Is a time",
+      "failureAlias": "Is not a time",
+      "description": "Determines if an attribute is a valid time.",
+      "inputType": "SimpleAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Accuracy.ValidValue",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Attr_IsTimestamp",
-      "dimension": "Accuracy.ValidValue",
-      "entity_type": "SimpleAttribute",
-      "prerequisite": "Attr_IsPopulated"
+      "name": "Attribute is timestamp",
+      "successAlias": "Is a timestamp",
+      "failureAlias": "Is not a timestamp",
+      "description": "Determines if an attribute is a valid timestamp.",
+      "inputType": "SimpleAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Accuracy.ValidValue",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Attr_IsTimestampTz",
-      "dimension": "Accuracy.ValidValue",
-      "entity_type": "SimpleAttribute",
-      "prerequisite": "Attr_IsPopulated"
+      "name": "Attribute is timestamp with time zone",
+      "successAlias": "Is a timestamp with time zone",
+      "failureAlias": "Is not a timestamp with time zone",
+      "description": "Determines if an attribute is a valid timestamp with a time zone.",
+      "inputType": "SimpleAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Accuracy.ValidValue",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Attr_MatchesRegex",
-      "dimension": "Accuracy.ValidFormat",
-      "entity_type": "SimpleAttribute",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": {
-        "Parameter_1": "Regular Expression"
-      }
-    },
-    {
-      "mnemonic": "Concept_HasCode",
-      "dimension": "Availability.IsPopulated",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated"
-    },
-    {
-      "mnemonic": "Concept_IsValidMember",
-      "dimension": "Conformity.InvalidMember",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Concept_IsComplete",
-      "params_schema": {
-        "system": [
-          "LOINC",
-          "CPT"
-        ]
-      }
-    },
-    {
-      "mnemonic": "ObservationValue_IsNumeric",
-      "dimension": "Accuracy.InvalidValue",
-      "entity_type": "ObservationValue",
-      "severity": "critical"
-    },
-    {
-      "mnemonic": "RangeValue_IsComplete",
-      "dimension": "Availability.IsComplete",
-      "entity_type": "RangeValue"
-    },
-    {
-      "mnemonic": "LabResult_ValueIsPlausible",
-      "dimension": "Plausibility.ClinicallyImplausible",
-      "entity_type": "Element",
-      "prerequisite": "Concept_HasCode"
-    },
-    {
-      "mnemonic": "Observation_UnitAllowed",
-      "dimension": "Accuracy.UnitMismatch",
-      "entity_type": "Observation",
-      "prerequisite": null
-    },
-    {
-      "mnemonic": "Observation_ValueWithinRange",
-      "dimension": "Accuracy.Plausibility",
-      "entity_type": "Observation",
-      "prerequisite": "Observation_UnitAllowed"
+      "name": "Attribute matches regex",
+      "successAlias": "Matches the regex pattern",
+      "failureAlias": "Does not match the regex pattern",
+      "description": "Determines if an attribute matches a regular expression.",
+      "inputType": "SimpleAttribute",
+      "parameters": [
+        {
+          "name": "Parameter_1",
+          "description": "Regular expression",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Accuracy.ValidFormat",
+      "executionType": "Regular_Expression",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Attr_InList",
-      "dimension": "Accuracy.ValidValue",
-      "entity_type": "SimpleAttribute",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": {
-        "Parameter_1": "Enumerated_Valueset_Mnemonic"
-      },
-      "exec_type": "Value"
+      "name": "Attribute is in list",
+      "successAlias": "Is in list",
+      "failureAlias": "Is not in list",
+      "description": "Determines if an attribute is one of an enumerated set of values.",
+      "inputType": "SimpleAttribute",
+      "parameters": [
+        {
+          "name": "Parameter_1",
+          "description": "Enumerated value set mnemonic",
+          "type": "Content_Asset_Mnemonic"
+        }
+      ],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Accuracy.ValidValue",
+      "executionType": "Value_Set_Enum",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
+    },
+    {
+      "mnemonic": "Concept_HasCode",
+      "name": "Codable concept has code",
+      "successAlias": "Has code",
+      "failureAlias": "Does not have code",
+      "description": "Determines if a codable concept has a code.",
+      "inputType": "CodableConceptAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Availability.IsPopulated",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Concept_HasCodeSystem",
-      "dimension": "Availability.IsPopulated",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated"
+      "name": "Codable concept has code system",
+      "successAlias": "Has code system",
+      "failureAlias": "Does not have code system",
+      "description": "Determines if a codable concept has a code system.",
+      "inputType": "CodableConceptAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Availability.IsPopulated",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Concept_HasDisplay",
-      "dimension": "Availability.IsPopulated",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated"
+      "name": "Codable concept has display",
+      "successAlias": "Has display",
+      "failureAlias": "Does not have display",
+      "description": "Determines if a codable concept has a display.",
+      "inputType": "CodableConceptAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Availability.IsPopulated",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "Concept_IsComplete",
-      "dimension": "Availability.Complete",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated"
+      "name": "Codable concept is complete",
+      "successAlias": "Is complete",
+      "failureAlias": "Is not complete",
+      "description": "Determines if a coding has code, code system and display.",
+      "inputType": "CodableConceptAttribute",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Availability.Complete",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
-      "mnemonic": "DALI_RxNormDisplayMatches",
-      "dimension": "Accuracy.InvalidValue",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated"
+      "mnemonic": "Concept_IsValidMember",
+      "name": "Codable concept is valid member",
+      "successAlias": "Is a valid member",
+      "failureAlias": "Is not a valid member",
+      "description": "Determines if the code is a member of the named code system. RXNORM is checked against NLM RxNav.",
+      "inputType": "CodableConceptAttribute",
+      "parameters": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
+      "prerequisiteSAMMnemonic": "Concept_IsComplete",
+      "HDQTDimensionMnemonic": "Conformance.Incompatible",
+      "executionType": "RESTful_Service",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
+    },
+    {
+      "mnemonic": "Concept_IsConsistent",
+      "name": "Codable concept is semantically consistent",
+      "successAlias": "Is semantically consistent",
+      "failureAlias": "Is not semantically consistent",
+      "description": "Determines if the display matches the code's preferred name in the code system.",
+      "inputType": "CodableConceptAttribute",
+      "parameters": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic, passed to the prerequisite Concept_IsValidMember",
+          "type": "Code_System_Identifier"
+        },
+        {
+          "name": "Parameter_1",
+          "description": "Similarity tolerance percentage (default 90)",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
+      "prerequisiteSAMMnemonic": "Concept_IsValidMember",
+      "HDQTDimensionMnemonic": "Accuracy.InvalidValue",
+      "executionType": "RESTful_Service",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
+    },
+    {
+      "mnemonic": "RangeValue_IsComplete",
+      "name": "Range value is complete",
+      "successAlias": "Is complete",
+      "failureAlias": "Is not complete",
+      "description": "Determines if a range has both a low and a high value.",
+      "inputType": "RangeValue",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "Attr_IsPopulated",
+      "HDQTDimensionMnemonic": "Availability.IsComplete",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     },
     {
       "mnemonic": "RangeValue_IsValid",
-      "dimension": "Accuracy.InvalidValue",
-      "entity_type": "RangeValue",
-      "severity": "standard",
-      "prerequisite": "RangeValue_IsComplete"
+      "name": "Range value is valid",
+      "successAlias": "Is valid",
+      "failureAlias": "Is not valid",
+      "description": "Determines if the low value is not greater than the high value. PIQITT also applies it to date-time ranges.",
+      "inputType": "RangeValue",
+      "parameters": [],
+      "prerequisiteSAMMnemonic": "RangeValue_IsComplete",
+      "HDQTDimensionMnemonic": "Accuracy.InvalidValue",
+      "executionType": "Primitive_Logic",
+      "executionReference": "",
+      "source": [
+        {
+          "name": "PIQI Alliance"
+        }
+      ]
     }
   ]
 }

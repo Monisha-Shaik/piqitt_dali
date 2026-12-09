@@ -1,0 +1,37 @@
+{
+  "308191": {
+    "checked": "2026-12-09",
+    "member": true,
+    "name": "amoxicillin 500 MG Oral Capsule",
+    "tty": "SCD"
+  },
+  "310965": {
+    "checked": "2026-12-09",
+    "member": true,
+    "name": "ibuprofen 200 MG Oral Tablet",
+    "tty": "SCD"
+  },
+  "313782": {
+    "checked": "2026-12-09",
+    "member": true,
+    "name": "acetaminophen 325 MG Oral Tablet",
+    "tty": "SCD"
+  },
+  "5640": {
+    "checked": "2026-12-09",
+    "member": true,
+    "name": "ibuprofen",
+    "tty": "IN"
+  },
+  "723": {
+    "checked": "2026-12-09",
+    "member": true,
+    "name": "amoxicillin",
+    "tty": "IN"
+  },
+  "not-an-rxnorm-code": {
+    "checked": "2026-12-09",
+    "member": false,
+    "name": null
+  }
+}

@@ -20,6 +20,7 @@ FHIR = "http://localhost:8081/fhir"           # hapi-fhir (the FHIR repository)
 LAB = pathlib.Path.home() / "dali-lab/nisha"
 SAM_LIBRARY = ROOT / "piqi_sam_library.json"
 PROFILE_FILE = ROOT / "profiles" / "dali_medication_coding.json"
+RXNORM_CACHE = ROOT / "ref" / "rxnorm_cache.json"   # NLM RxNav answers, saved for repeatable runs
 PROFILE_NAME = json.loads(PROFILE_FILE.read_text())["profile"]["name"]
 
 # Which patients belong to each corpus (patient IDs are read from the generated bundles)
@@ -95,7 +96,7 @@ def run_corpus(evaluator, name, cfg):
 
 
 if __name__ == "__main__":
-    evaluator = PIQIEvaluator(str(SAM_LIBRARY), [str(PROFILE_FILE)])
+    evaluator = PIQIEvaluator(str(SAM_LIBRARY), [str(PROFILE_FILE)], rxnorm_cache=str(RXNORM_CACHE))
     print(f"Profile: {PROFILE_NAME}   FHIR repository: {FHIR}")
     for name, cfg in CORPORA.items():
         run_corpus(evaluator, name, cfg)

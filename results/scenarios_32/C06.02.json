@@ -1,12 +1,12 @@
 {
   "messageId": null,
   "sendingFacility": null,
-  "piqiIndex": 60.0,
-  "piqiWeightedIndex": 60.0,
+  "piqiIndex": 50.0,
+  "piqiWeightedIndex": 50.0,
   "numerator": 3,
-  "denominator": 5,
+  "denominator": 6,
   "weightedNumerator": 3.0,
-  "weightedDenominator": 5.0,
+  "weightedDenominator": 6.0,
   "criticalFailureCount": 0,
   "details": [
     {
@@ -18,7 +18,7 @@
       "status": "PASS",
       "dimension": "Availability.Complete",
       "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Attr_IsPopulated",
       "params_schema": null,
       "severity": "standard",
@@ -40,16 +40,17 @@
       "path": "code",
       "sam": "Concept_IsValidMember",
       "status": "PASS",
-      "dimension": "Conformity.InvalidMember",
+      "dimension": "Conformance.Incompatible",
       "mnemonic": "Concept_IsValidMember",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Concept_IsComplete",
-      "params_schema": {
-        "system": [
-          "LOINC",
-          "CPT"
-        ]
-      },
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -67,13 +68,24 @@
       "resourceType": "Medication",
       "resourceId": "2271be95-76b7-5ce5-9bbc-fb0ac317dc20",
       "path": "code",
-      "sam": "DALI_RxNormDisplayMatches",
+      "sam": "Concept_IsConsistent",
       "status": "PASS",
       "dimension": "Accuracy.InvalidValue",
-      "mnemonic": "DALI_RxNormDisplayMatches",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": null,
+      "mnemonic": "Concept_IsConsistent",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsValidMember",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic, passed to the prerequisite Concept_IsValidMember",
+          "type": "Code_System_Identifier"
+        },
+        {
+          "name": "Parameter_1",
+          "description": "Similarity tolerance percentage (default 90)",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -95,7 +107,7 @@
       "status": "FAIL",
       "dimension": "Availability.Complete",
       "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Attr_IsPopulated",
       "params_schema": null,
       "severity": "standard",
@@ -117,7 +129,7 @@
       "status": "FAIL",
       "dimension": "Availability.Complete",
       "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Attr_IsPopulated",
       "params_schema": null,
       "severity": "standard",
@@ -135,13 +147,19 @@
       "resourceType": "AllergyIntolerance",
       "resourceId": "d41e8569-3974-5773-b4b7-2629a4b503e4",
       "path": "code",
-      "sam": "DALI_RxNormDisplayMatches",
-      "status": "SKIP",
-      "dimension": "Accuracy.InvalidValue",
-      "mnemonic": "DALI_RxNormDisplayMatches",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": null,
+      "sam": "Concept_IsValidMember",
+      "status": "FAIL",
+      "dimension": "Conformance.Incompatible",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [

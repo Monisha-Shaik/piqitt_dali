@@ -18,7 +18,7 @@
       "status": "PASS",
       "dimension": "Availability.Complete",
       "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Attr_IsPopulated",
       "params_schema": null,
       "severity": "standard",
@@ -42,7 +42,7 @@
       "status": "PASS",
       "dimension": "Availability.Complete",
       "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Attr_IsPopulated",
       "params_schema": null,
       "severity": "standard",
@@ -64,16 +64,17 @@
       "path": "code",
       "sam": "Concept_IsValidMember",
       "status": "PASS",
-      "dimension": "Conformity.InvalidMember",
+      "dimension": "Conformance.Incompatible",
       "mnemonic": "Concept_IsValidMember",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Concept_IsComplete",
-      "params_schema": {
-        "system": [
-          "LOINC",
-          "CPT"
-        ]
-      },
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -93,16 +94,17 @@
       "path": "code",
       "sam": "Concept_IsValidMember",
       "status": "PASS",
-      "dimension": "Conformity.InvalidMember",
+      "dimension": "Conformance.Incompatible",
       "mnemonic": "Concept_IsValidMember",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Concept_IsComplete",
-      "params_schema": {
-        "system": [
-          "LOINC",
-          "CPT"
-        ]
-      },
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -120,13 +122,24 @@
       "resourceType": "Medication",
       "resourceId": "5fdd8d45-dfc3-5146-b72c-85cb2e845141",
       "path": "code",
-      "sam": "DALI_RxNormDisplayMatches",
+      "sam": "Concept_IsConsistent",
       "status": "PASS",
       "dimension": "Accuracy.InvalidValue",
-      "mnemonic": "DALI_RxNormDisplayMatches",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": null,
+      "mnemonic": "Concept_IsConsistent",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsValidMember",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic, passed to the prerequisite Concept_IsValidMember",
+          "type": "Code_System_Identifier"
+        },
+        {
+          "name": "Parameter_1",
+          "description": "Similarity tolerance percentage (default 90)",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -144,13 +157,24 @@
       "resourceType": "Medication",
       "resourceId": "7524b841-94c6-5c3e-8fc3-f6cc1d9cddcf",
       "path": "code",
-      "sam": "DALI_RxNormDisplayMatches",
+      "sam": "Concept_IsConsistent",
       "status": "PASS",
       "dimension": "Accuracy.InvalidValue",
-      "mnemonic": "DALI_RxNormDisplayMatches",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": null,
+      "mnemonic": "Concept_IsConsistent",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsValidMember",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic, passed to the prerequisite Concept_IsValidMember",
+          "type": "Code_System_Identifier"
+        },
+        {
+          "name": "Parameter_1",
+          "description": "Similarity tolerance percentage (default 90)",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -172,7 +196,7 @@
       "status": "PASS",
       "dimension": "Availability.Complete",
       "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Attr_IsPopulated",
       "params_schema": null,
       "severity": "standard",
@@ -196,7 +220,7 @@
       "status": "PASS",
       "dimension": "Availability.Complete",
       "mnemonic": "Concept_IsComplete",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Attr_IsPopulated",
       "params_schema": null,
       "severity": "standard",
@@ -218,16 +242,17 @@
       "path": "code",
       "sam": "Concept_IsValidMember",
       "status": "PASS",
-      "dimension": "Conformity.InvalidMember",
+      "dimension": "Conformance.Incompatible",
       "mnemonic": "Concept_IsValidMember",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Concept_IsComplete",
-      "params_schema": {
-        "system": [
-          "LOINC",
-          "CPT"
-        ]
-      },
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -247,16 +272,17 @@
       "path": "code",
       "sam": "Concept_IsValidMember",
       "status": "PASS",
-      "dimension": "Conformity.InvalidMember",
+      "dimension": "Conformance.Incompatible",
       "mnemonic": "Concept_IsValidMember",
-      "entity_type": "CodableConcept",
+      "entity_type": "CodableConceptAttribute",
       "prerequisite": "Concept_IsComplete",
-      "params_schema": {
-        "system": [
-          "LOINC",
-          "CPT"
-        ]
-      },
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic (e.g. RXNORM)",
+          "type": "Code_System_Identifier"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -274,13 +300,24 @@
       "resourceType": "AllergyIntolerance",
       "resourceId": "0bb1818d-67e1-5f22-badc-d29a54f758ac",
       "path": "code",
-      "sam": "DALI_RxNormDisplayMatches",
+      "sam": "Concept_IsConsistent",
       "status": "PASS",
       "dimension": "Accuracy.InvalidValue",
-      "mnemonic": "DALI_RxNormDisplayMatches",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": null,
+      "mnemonic": "Concept_IsConsistent",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsValidMember",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic, passed to the prerequisite Concept_IsValidMember",
+          "type": "Code_System_Identifier"
+        },
+        {
+          "name": "Parameter_1",
+          "description": "Similarity tolerance percentage (default 90)",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [
@@ -298,13 +335,24 @@
       "resourceType": "AllergyIntolerance",
       "resourceId": "66a5f3ba-a6cf-5869-8fe3-140fbcbe7531",
       "path": "code",
-      "sam": "DALI_RxNormDisplayMatches",
+      "sam": "Concept_IsConsistent",
       "status": "PASS",
       "dimension": "Accuracy.InvalidValue",
-      "mnemonic": "DALI_RxNormDisplayMatches",
-      "entity_type": "CodableConcept",
-      "prerequisite": "Attr_IsPopulated",
-      "params_schema": null,
+      "mnemonic": "Concept_IsConsistent",
+      "entity_type": "CodableConceptAttribute",
+      "prerequisite": "Concept_IsValidMember",
+      "params_schema": [
+        {
+          "name": "system",
+          "description": "Code system mnemonic, passed to the prerequisite Concept_IsValidMember",
+          "type": "Code_System_Identifier"
+        },
+        {
+          "name": "Parameter_1",
+          "description": "Similarity tolerance percentage (default 90)",
+          "type": "Simple_Text_Parameter"
+        }
+      ],
       "severity": "standard",
       "values": {
         "coding": [

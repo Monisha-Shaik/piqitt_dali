@@ -4,7 +4,7 @@
   "fhir_repository": "http://localhost:8081/fhir",
   "summary": {
     "patients": 32,
-    "meanPiqiIndex": 91.98,
+    "meanPiqiIndex": 92.19,
     "minPiqiIndex": 50.0,
     "patientsWithCriticalFailures": 0
   },
@@ -114,9 +114,9 @@
       "scenario": "C06.01",
       "fhir_id": "dcdb1ec5-8574-5586-8069-f753f10a474c",
       "resourcesRead": 14,
-      "piqiIndex": 60.0,
+      "piqiIndex": 50.0,
       "numerator": 3,
-      "denominator": 5,
+      "denominator": 6,
       "criticalFailureCount": 0
     },
     {
@@ -124,9 +124,9 @@
       "scenario": "C06.02",
       "fhir_id": "a0e70001-79d2-58e3-baef-2ee0c84ce094",
       "resourcesRead": 14,
-      "piqiIndex": 60.0,
+      "piqiIndex": 50.0,
       "numerator": 3,
-      "denominator": 5,
+      "denominator": 6,
       "criticalFailureCount": 0
     },
     {
@@ -144,9 +144,9 @@
       "scenario": "C06.04",
       "fhir_id": "d69b8d2c-ac0a-597a-b857-8c5febeb2e6c",
       "resourcesRead": 14,
-      "piqiIndex": 60.0,
+      "piqiIndex": 50.0,
       "numerator": 3,
-      "denominator": 5,
+      "denominator": 6,
       "criticalFailureCount": 0
     },
     {
@@ -154,9 +154,9 @@
       "scenario": "C06.05",
       "fhir_id": "30c78033-2832-580d-9bbf-1c13b4ab30d2",
       "resourcesRead": 14,
-      "piqiIndex": 80.0,
+      "piqiIndex": 66.67,
       "numerator": 4,
-      "denominator": 5,
+      "denominator": 6,
       "criticalFailureCount": 0
     },
     {
@@ -314,9 +314,9 @@
       "scenario": "C13.02",
       "fhir_id": "89bc0f34-cc3f-5300-88a8-143a3881fb18",
       "resourcesRead": 11,
-      "piqiIndex": 50.0,
-      "numerator": 1,
-      "denominator": 2,
+      "piqiIndex": 100.0,
+      "numerator": 3,
+      "denominator": 3,
       "criticalFailureCount": 0
     },
     {
