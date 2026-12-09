@@ -26,6 +26,8 @@ from datetime import date, datetime, time
 from typing import Any, Dict, List, Optional, Callable, Set
 import re
 import json
+import difflib
+import urllib.request
 from pathlib import Path
 import os
 
@@ -235,6 +237,44 @@ def _obs_loinc_class_hint(obs: dict) -> str | None:
     return None
 
 
+# --- RxNorm terminology (NLM RxNav, cached) ---------------------------------
+# PIQI validates codes against a terminology server. RxNorm codes are looked up
+# once in NLM RxNav and the answer is kept in a cache file, so later runs are
+# repeatable and work offline.
+RXNORM_ALIASES = {"http://www.nlm.nih.gov/research/umls/rxnorm", "RXNORM", "RxNorm",
+                  "urn:oid:2.16.840.1.113883.6.88"}
+RXNAV = "https://rxnav.nlm.nih.gov/REST/rxcui/{code}/properties.json"
+
+
+class RxNormTerminology:
+    def __init__(self, cache_path: str):
+        self.cache_path = Path(cache_path)
+        self.cache = (json.loads(self.cache_path.read_text(encoding="utf-8"))
+                      if self.cache_path.exists() else {})
+
+    def lookup(self, code: str) -> Optional[Dict[str, Any]]:
+        """{"member": bool, "name": str|None}, or None if RxNav cannot be reached."""
+        if not code:
+            return {"member": False, "name": None}
+        if code in self.cache:
+            return self.cache[code]
+        if not code.isdigit():  # RxCUIs are numeric
+            entry = {"member": False, "name": None, "checked": date.today().isoformat()}
+        else:
+            try:
+                with urllib.request.urlopen(RXNAV.format(code=code), timeout=15) as r:
+                    props = (json.loads(r.read()) or {}).get("properties") or {}
+            except Exception:
+                return None
+            entry = {"member": bool(props.get("rxcui")), "name": props.get("name"),
+                     "tty": props.get("tty"), "checked": date.today().isoformat()}
+        self.cache[code] = entry
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        self.cache_path.write_text(json.dumps(self.cache, indent=2, sort_keys=True) + "\n",
+                                   encoding="utf-8")
+        return entry
+
+
 class SAM:
     """Namespace for SAM functions. Return: 'PASS' | 'FAIL' | 'SKIP'."""
 
@@ -267,6 +307,20 @@ class SAM:
         except ValueError:
             return "FAIL"
         return "PASS"
+
+    @staticmethod
+    def Attr_IsPastDate(value: Any, **kwargs) -> str:
+        """The date or date-time is before now."""
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return "SKIP"
+        if not isinstance(value, str):
+            return "FAIL"
+        try:
+            when = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        except ValueError:
+            return "FAIL"
+        now = datetime.now(when.tzinfo) if when.tzinfo else datetime.now()
+        return "PASS" if when < now else "FAIL"
 
     @staticmethod
     def Attr_IsTime(value: Any, **kwargs) -> str:
@@ -442,101 +496,60 @@ class SAM:
         return "SKIP"
 
     @staticmethod
-    def Concept_IsValidMember(
-        value: Any, value_sets: Dict[str, Set[str]] = None, **kwargs
-    ) -> str:
-        if value_sets is None:
-            value_sets = {}
-        system_param = (kwargs.get("system") or "").upper()
-        allowed = value_sets.get(system_param, set())
-
-        if system_param == "RXNORM":
-            if not allowed:
-                raise ValueError("RxNorm membership requires a configured code set.")
-            if value is None:
-                return "SKIP"
-            if not isinstance(value, dict):
-                return "FAIL"
-
-            codings = value.get("coding", []) if "coding" in value else [value]
-            if not isinstance(codings, list):
-                return "FAIL"
-
-            for coding in codings:
-                if not isinstance(coding, dict):
-                    continue
-                code = coding.get("code")
-                system = coding.get("system")
-                display = coding.get("display")
-                if (
-                    isinstance(code, str)
-                    and isinstance(system, str)
-                    and isinstance(display, str)
-                    and display.strip()
-                    and system.strip() == "http://www.nlm.nih.gov/research/umls/rxnorm"
-                    and code.strip() in allowed
-                ):
-                    return "PASS"
-            return "FAIL"
-
-        def is_valid(coding: Dict[str, Any]) -> bool:
-            code = (coding.get("code") or "").strip().upper()
-            system = (coding.get("system") or "").strip()
-            if system_param == "LOINC" and not _loinc_like(system):
-                return False
-            return code in allowed if code else False
-
-        if isinstance(value, dict) and "coding" in value:
-            return (
-                "PASS"
-                if any(is_valid(c) for c in (value.get("coding") or []))
-                else "FAIL"
-            )
-        if isinstance(value, dict):
-            return "PASS" if is_valid(value) else "FAIL"
-        return "SKIP"
+    def _rxnorm_codings(value: Any) -> list:
+        return [c for c in SAM._concept_codings(value)
+                if str(c.get("system") or "").strip() in RXNORM_ALIASES]
 
     @staticmethod
-    def DALI_RxNormDisplayMatches(value: Any, **kwargs) -> str:
-        # Project-specific check against the verified DALI RxNorm subset.
-        names = {
-            "5640": "ibuprofen",
-            "723": "amoxicillin",
-            "308191": "amoxicillin 500 MG Oral Capsule",
-            "310965": "ibuprofen 200 MG Oral Tablet",
-        }
-        rxnorm = "http://www.nlm.nih.gov/research/umls/rxnorm"
+    def Concept_IsValidMember(
+        value: Any, value_sets: Dict[str, Set[str]] = None, rxnorm=None, **kwargs
+    ) -> str:
+        """The code is a member of the named code system (Parameter_1 or system).
 
+        RXNORM is checked against NLM RxNav (cached). Other systems use the
+        configured value sets.
+        """
+        system_param = (kwargs.get("Parameter_1") or kwargs.get("system") or "").upper()
         if value is None:
-            return "SKIP"
-        if not isinstance(value, dict):
-            return "FAIL"
-
-        codings = value.get("coding", []) if "coding" in value else [value]
-        if not isinstance(codings, list):
-            return "FAIL"
-
-        assessed = False
-        for coding in codings:
-            if not isinstance(coding, dict):
-                continue
-            system = coding.get("system")
-            code = coding.get("code")
-            if not isinstance(system, str) or system.strip() != rxnorm:
-                continue
-            if not isinstance(code, str) or code.strip() not in names:
-                continue
-
-            assessed = True
-            display = coding.get("display")
-            expected = names[code.strip()]
-            if (
-                isinstance(display, str)
-                and " ".join(display.split()).casefold()
-                == " ".join(expected.split()).casefold()
-            ):
+            return "FAIL"  # nothing coded, so not a member
+        if system_param == "RXNORM":
+            codings = SAM._rxnorm_codings(value)
+            if not codings:
+                return "FAIL"  # no coding in the expected code system
+            if rxnorm is None:
+                return "SKIP"
+            results = [rxnorm.lookup(str(c.get("code") or "").strip()) for c in codings]
+            if any(r and r["member"] for r in results):
                 return "PASS"
+            if any(r is None for r in results):
+                return "SKIP"  # terminology server unreachable: could not assess
+            return "FAIL"
+        allowed = (value_sets or {}).get(system_param, set())
+        codes = [str(c.get("code") or "").strip().upper() for c in SAM._concept_codings(value)]
+        if not codes:
+            return "SKIP"
+        return "PASS" if any(c in allowed for c in codes) else "FAIL"
 
+    @staticmethod
+    def Concept_IsConsistent(value: Any, rxnorm=None, Parameter_1: Any = 90, **kwargs) -> str:
+        """The display is semantically consistent with the code's preferred name.
+
+        Parameter_1 = similarity tolerance percentage (default 90). Case is ignored.
+        """
+        codings = SAM._rxnorm_codings(value)
+        if not codings or rxnorm is None:
+            return "SKIP"
+        tolerance = float(Parameter_1) / 100.0
+        assessed = False
+        for c in codings:
+            ref = rxnorm.lookup(str(c.get("code") or "").strip())
+            if not ref or not ref["member"] or not ref.get("name"):
+                continue
+            assessed = True
+            shown = " ".join(str(c.get("display") or "").lower().split())
+            name = " ".join(ref["name"].lower().split())
+            if shown == name or difflib.SequenceMatcher(None, shown, name).ratio() >= tolerance:
+                return "PASS"
         return "FAIL" if assessed else "SKIP"
 
     @staticmethod
@@ -648,7 +661,7 @@ class PIQIEvaluator:
         loinc_codes: Optional[Set[str]] = None,
         cpt_codes: Optional[Set[str]] = None,
         plausibility_cfg: Optional[Dict[str, Any]] = None,
-        rxnorm_codes: Optional[Set[str]] = None,
+        rxnorm_cache: Optional[str] = None,
     ):
         self.sam_defs: Dict[str, SamSpec] = self._load_sam_library(sam_library_path)
         self.plausibility_cfg = plausibility_cfg or {}
@@ -656,10 +669,8 @@ class PIQIEvaluator:
         self.value_sets: Dict[str, Set[str]] = {
             "LOINC": loinc_codes or set(),
             "CPT": cpt_codes or set(),
-            "RXNORM": set(rxnorm_codes) if rxnorm_codes is not None else {
-                "5640", "723", "308191", "310965"
-            },  # Verified DALI prototype subset, not all of RxNorm.
         }
+        self.rxnorm = RxNormTerminology(rxnorm_cache) if rxnorm_cache else None
         # DALI addition 3: SAMs listed here also receive the whole bundle (ctx)
         self.context_sams: Set[str] = set()
         self.sam_dispatch: Dict[str, Callable[..., str]] = {
@@ -675,10 +686,13 @@ class PIQIEvaluator:
             "Concept_HasDisplay": SAM.Concept_HasDisplay,
             "Concept_HasCode": SAM.Concept_HasCode,
             "Concept_IsComplete": SAM.Concept_IsComplete,
-            "DALI_RxNormDisplayMatches": SAM.DALI_RxNormDisplayMatches,
             "Concept_IsValidMember": lambda value, **p: SAM.Concept_IsValidMember(
-                value, value_sets=self.value_sets, **p
+                value, value_sets=self.value_sets, rxnorm=self.rxnorm, **p
             ),
+            "Concept_IsConsistent": lambda value, **p: SAM.Concept_IsConsistent(
+                value, rxnorm=self.rxnorm, **p
+            ),
+            "Attr_IsPastDate": SAM.Attr_IsPastDate,
             "ObservationValue_IsNumeric": SAM.ObservationValue_IsNumeric,
             "RangeValue_IsComplete": SAM.RangeValue_IsComplete,
             "RangeValue_IsValid": SAM.RangeValue_IsValid,
@@ -695,13 +709,14 @@ class PIQIEvaluator:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         out: Dict[str, SamSpec] = {}
         for item in data.get("sams", []):
+            # Accepts SAM Guide v1.1 field names (and the older short names).
             out[item["mnemonic"]] = SamSpec(
                 mnemonic=item["mnemonic"],
-                dimension=item["dimension"],
-                entity_type=item["entity_type"],
-                prereq=item.get("prerequisite"),
-                exec_type=item.get("exec_type", "Primitive_Logic"),
-                params_schema=item.get("params_schema"),
+                dimension=item.get("HDQTDimensionMnemonic") or item.get("dimension", ""),
+                entity_type=item.get("inputType") or item.get("entity_type", ""),
+                prereq=(item.get("prerequisiteSAMMnemonic") or item.get("prerequisite")) or None,
+                exec_type=item.get("executionType") or item.get("exec_type", "Primitive_Logic"),
+                params_schema=item.get("parameters") or item.get("params_schema"),
             )
         return out
 
