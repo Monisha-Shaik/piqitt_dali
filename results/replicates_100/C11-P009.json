@@ -1,0 +1,172 @@
+{
+  "messageId": null,
+  "sendingFacility": null,
+  "piqiIndex": 100.0,
+  "piqiWeightedIndex": 100.0,
+  "numerator": 6,
+  "denominator": 6,
+  "weightedNumerator": 6.0,
+  "weightedDenominator": 6.0,
+  "criticalFailureCount": 0,
+  "details": [
+    {
+      "stepId": "Medication-complete",
+      "resourceType": "Medication",
+      "resourceId": "b5b20942-71af-5638-9080-5f8b127b2826",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule"
+          }
+        ]
+      },
+      "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
+    },
+    {
+      "stepId": "Medication-membership",
+      "resourceType": "Medication",
+      "resourceId": "b5b20942-71af-5638-9080-5f8b127b2826",
+      "path": "code",
+      "sam": "Concept_IsValidMember",
+      "status": "PASS",
+      "dimension": "Conformity.InvalidMember",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": {
+        "system": [
+          "LOINC",
+          "CPT"
+        ]
+      },
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule"
+          }
+        ]
+      },
+      "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
+    },
+    {
+      "stepId": "Medication-display",
+      "resourceType": "Medication",
+      "resourceId": "b5b20942-71af-5638-9080-5f8b127b2826",
+      "path": "code",
+      "sam": "DALI_RxNormDisplayMatches",
+      "status": "PASS",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "DALI_RxNormDisplayMatches",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "308191",
+            "display": "amoxicillin 500 MG Oral Capsule"
+          }
+        ]
+      },
+      "valuePreview": "308191|http://www.nlm.nih.gov/research/umls/rxnorm (amoxicillin 500 MG Oral Capsule)"
+    },
+    {
+      "stepId": "AllergyIntolerance-complete",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "cdc7c25b-d844-5e3c-b36d-b8f08bf660c6",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "723",
+            "display": "Amoxicillin"
+          }
+        ]
+      },
+      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+    },
+    {
+      "stepId": "AllergyIntolerance-membership",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "cdc7c25b-d844-5e3c-b36d-b8f08bf660c6",
+      "path": "code",
+      "sam": "Concept_IsValidMember",
+      "status": "PASS",
+      "dimension": "Conformity.InvalidMember",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": {
+        "system": [
+          "LOINC",
+          "CPT"
+        ]
+      },
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "723",
+            "display": "Amoxicillin"
+          }
+        ]
+      },
+      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+    },
+    {
+      "stepId": "AllergyIntolerance-display",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "cdc7c25b-d844-5e3c-b36d-b8f08bf660c6",
+      "path": "code",
+      "sam": "DALI_RxNormDisplayMatches",
+      "status": "PASS",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "DALI_RxNormDisplayMatches",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "723",
+            "display": "Amoxicillin"
+          }
+        ]
+      },
+      "valuePreview": "723|http://www.nlm.nih.gov/research/umls/rxnorm (Amoxicillin)"
+    }
+  ],
+  "patient": "C11-P009",
+  "scenario": "C11",
+  "fhir_id": "8fafc0c0-b04f-586d-a9ff-c5847cdbb120",
+  "resourcesRead": 17,
+  "profile": "DALI Medication Coding"
+}

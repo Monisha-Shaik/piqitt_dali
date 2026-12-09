@@ -1,0 +1,172 @@
+{
+  "messageId": null,
+  "sendingFacility": null,
+  "piqiIndex": 100.0,
+  "piqiWeightedIndex": 100.0,
+  "numerator": 6,
+  "denominator": 6,
+  "weightedNumerator": 6.0,
+  "weightedDenominator": 6.0,
+  "criticalFailureCount": 0,
+  "details": [
+    {
+      "stepId": "Medication-complete",
+      "resourceType": "Medication",
+      "resourceId": "79c6cf53-0981-5243-8ee9-74c3f5d9246f",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "310965",
+            "display": "ibuprofen 200 MG Oral Tablet"
+          }
+        ]
+      },
+      "valuePreview": "310965|http://www.nlm.nih.gov/research/umls/rxnorm (ibuprofen 200 MG Oral Tablet)"
+    },
+    {
+      "stepId": "Medication-membership",
+      "resourceType": "Medication",
+      "resourceId": "79c6cf53-0981-5243-8ee9-74c3f5d9246f",
+      "path": "code",
+      "sam": "Concept_IsValidMember",
+      "status": "PASS",
+      "dimension": "Conformity.InvalidMember",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": {
+        "system": [
+          "LOINC",
+          "CPT"
+        ]
+      },
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "310965",
+            "display": "ibuprofen 200 MG Oral Tablet"
+          }
+        ]
+      },
+      "valuePreview": "310965|http://www.nlm.nih.gov/research/umls/rxnorm (ibuprofen 200 MG Oral Tablet)"
+    },
+    {
+      "stepId": "Medication-display",
+      "resourceType": "Medication",
+      "resourceId": "79c6cf53-0981-5243-8ee9-74c3f5d9246f",
+      "path": "code",
+      "sam": "DALI_RxNormDisplayMatches",
+      "status": "PASS",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "DALI_RxNormDisplayMatches",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "310965",
+            "display": "ibuprofen 200 MG Oral Tablet"
+          }
+        ]
+      },
+      "valuePreview": "310965|http://www.nlm.nih.gov/research/umls/rxnorm (ibuprofen 200 MG Oral Tablet)"
+    },
+    {
+      "stepId": "AllergyIntolerance-complete",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "b6550b47-a416-5620-aa45-dbeee5d87077",
+      "path": "code",
+      "sam": "Concept_IsComplete",
+      "status": "PASS",
+      "dimension": "Availability.Complete",
+      "mnemonic": "Concept_IsComplete",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "5640",
+            "display": "Ibuprofen"
+          }
+        ]
+      },
+      "valuePreview": "5640|http://www.nlm.nih.gov/research/umls/rxnorm (Ibuprofen)"
+    },
+    {
+      "stepId": "AllergyIntolerance-membership",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "b6550b47-a416-5620-aa45-dbeee5d87077",
+      "path": "code",
+      "sam": "Concept_IsValidMember",
+      "status": "PASS",
+      "dimension": "Conformity.InvalidMember",
+      "mnemonic": "Concept_IsValidMember",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Concept_IsComplete",
+      "params_schema": {
+        "system": [
+          "LOINC",
+          "CPT"
+        ]
+      },
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "5640",
+            "display": "Ibuprofen"
+          }
+        ]
+      },
+      "valuePreview": "5640|http://www.nlm.nih.gov/research/umls/rxnorm (Ibuprofen)"
+    },
+    {
+      "stepId": "AllergyIntolerance-display",
+      "resourceType": "AllergyIntolerance",
+      "resourceId": "b6550b47-a416-5620-aa45-dbeee5d87077",
+      "path": "code",
+      "sam": "DALI_RxNormDisplayMatches",
+      "status": "PASS",
+      "dimension": "Accuracy.InvalidValue",
+      "mnemonic": "DALI_RxNormDisplayMatches",
+      "entity_type": "CodableConcept",
+      "prerequisite": "Attr_IsPopulated",
+      "params_schema": null,
+      "severity": "standard",
+      "values": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "5640",
+            "display": "Ibuprofen"
+          }
+        ]
+      },
+      "valuePreview": "5640|http://www.nlm.nih.gov/research/umls/rxnorm (Ibuprofen)"
+    }
+  ],
+  "patient": "C02-P005",
+  "scenario": "C02",
+  "fhir_id": "92dd08bd-07cc-5adf-b117-d9e794b0e116",
+  "resourcesRead": 14,
+  "profile": "DALI Medication Coding"
+}
